@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { selectedProjects } from "@/components/pm-improved/content";
 import { PmAekkimCase } from "@/components/pm-improved/PmAekkimCase";
+import { PmIboshoCase } from "@/components/pm-improved/PmIboshoCase";
 import { PmPlayPickCase } from "@/components/pm-improved/PmPlayPickCase";
 import { PmSupportingCase } from "@/components/pm-improved/PmSupportingCase";
 import { baseUrl } from "@/lib/seo";
@@ -49,6 +50,7 @@ export default async function PmProjectPage({ params }: Props) {
   if (!project) notFound();
 
   if (slug === "aekkim") return <PmAekkimCase />;
+  if (slug === "ibosho") return <PmIboshoCase project={project} />;
   if (slug === "play-pick") return <PmPlayPickCase project={project} />;
   return <PmSupportingCase project={project} />;
 }

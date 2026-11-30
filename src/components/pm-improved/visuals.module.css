@@ -68,3 +68,32 @@
   .decisionTrace li::after { display:none; }
   .sizeChoices { display:grid; }
 }
+.iboshoScreens {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 220px));
+  justify-content: center;
+  gap: clamp(12px, 3vw, 40px);
+  padding: clamp(20px, 4vw, 52px) !important;
+  background: #eeede7;
+}
+.iboshoScreens img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--pm-line);
+}
+.iboshoScreens span {
+  display: block;
+  margin-top: 12px;
+  font-size: 14px;
+  text-align: center;
+}
+@media (max-width: 600px) {
+  .iboshoScreens {
+    grid-template-columns: repeat(3, 66%);
+    justify-content: start;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+  }
+  .iboshoScreens li { scroll-snap-align: center; }
+}

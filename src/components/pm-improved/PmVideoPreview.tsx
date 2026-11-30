@@ -9,11 +9,12 @@ import styles from "./pm.module.css";
 
 type Props = {
   name: string;
-  file: "aekkim" | "busan" | "smile" | "play-pick";
+  file: keyof typeof pmMedia.previews;
   description: string;
   width: number;
   height: number;
   wide?: boolean;
+  loop?: boolean;
 };
 
 export function PmVideoPreview({
@@ -23,6 +24,7 @@ export function PmVideoPreview({
   width,
   height,
   wide = false,
+  loop = true,
 }: Props) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [playing, setPlaying] = useState(false);
@@ -74,13 +76,14 @@ export function PmVideoPreview({
             width={width}
             height={height}
             muted
-            loop
+            loop={loop}
             playsInline
             preload="none"
             aria-label={`${name} 화면 미리보기`}
             aria-describedby={descriptionId}
             onPlay={() => setPlaying(true)}
             onPause={() => setPlaying(false)}
+            onEnded={() => setPlaying(false)}
             onError={() => {
               setFailed(true);
               setPlaying(false);
@@ -113,7 +116,7 @@ export function PmVideoPreview({
         </a>
       </div>
       <p id={descriptionId} className={styles.visuallyHidden}>
-        {description} 재생 버튼을 누르면 소리 없이 반복 재생됩니다.
+        {description} {loop ? "재생 버튼을 누르면 소리 없이 반복 재생됩니다." : "재생이 끝나면 마지막 화면에서 멈춥니다."}
       </p>
     </div>
   );

@@ -13,23 +13,21 @@ export function PmEditorialHome() {
   return (
     <main id="pm-content" tabIndex={-1} className={styles.container}>
       <section className={home.homeHero} aria-labelledby="pm-title">
-        <p className={home.identity}>이재호 · Product Manager</p>
+        <p className={home.identity}>이재호 · Product Manager · 공공자료 분석 실무 3년 10개월</p>
         <h1 id="pm-title" className={home.heroTitle}>
-          <span>팀이 같은 기준으로 일하도록,</span>
+          <span>고객의 이야기에서 시작해,</span>{" "}
           <span>
-            기획과 개발을 <span className={home.keepTogether}>연결합니다.</span>
+            팀과 함께 무엇부터 바꿀지 <span className={home.keepTogether}>정합니다.</span>
           </span>
         </h1>
         <p className={home.subtitle}>
-          공공자료 분석 실무 3년 10개월과 소프트웨어 팀 프로젝트 경험을 바탕으로,
-          <br className={styles.desktopBreak} /> 조사·기획 문서부터 사용자의 선택이
-          데이터로 저장되는 과정까지 다뤘습니다.
+          신세계 FNDA에서는 고객이 들려준 경험에서 무엇을 개선할지 찾는 법을 배웠습니다.
+          <br className={styles.desktopBreak} /> SSAFY에서는 팀원들과 어떤 기능을 먼저 만들지 정하고, 제가 맡은 화면을 직접 구현했습니다.
         </p>
         <ul className={home.heroKeywords} aria-label="핵심 역량">
-          <li>조사·분석</li>
+          <li>고객·현장 조사</li>
           <li>요구사항 관리</li>
-          <li>화면·데이터 흐름</li>
-          <li>개발 협업</li>
+          <li>화면 설계·구현</li>
         </ul>
         <div className={home.heroActions}>
           <a className={home.primaryAction} href="#work">

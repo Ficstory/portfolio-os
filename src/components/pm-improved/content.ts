@@ -25,6 +25,29 @@ export const aekkimAward = "프로젝트 우수상";
 
 export const selectedProjects: PmProject[] = [
   {
+    slug: "ibosho",
+    name: "이보쇼",
+    serviceType: "AI 쇼핑 도우미 · Android 시제품",
+    headline: "이 올리브유, 샐러드에 써도 될까?",
+    subtitle: "보고 있는 상품에 대해 질문하고 내 용도에 맞는지 판단하도록 돕는 서비스입니다. 신세계 FNDA 팀 프로젝트에서 이마트 앱 기능으로 제안하고 별도 Android 시제품을 만들었습니다.",
+    category: "신세계 FNDA · 고객경험 기획",
+    title: ["보고 있는 상품에 대해 묻고,", "내 용도에 맞게 고르는 쇼핑 도우미"],
+    summary: "상품 상세에서 질문하면 선택한 상품과 사용 목적을 바탕으로 설명과 추천을 이어갑니다.",
+    contribution: "팀장 · 고객 조사 · 서비스 및 UI 기획 · Android 구현",
+    caption: "이보쇼 Android 시제품 · 상품 상세, 대화, 연관 상품 추천",
+    problem: "검색과 후기를 살펴본 뒤에도 내 용도에 맞는 상품인지 판단하기 어려웠습니다.",
+    role: "팀장 · 고객 설문 설계·분석 · 서비스 및 UI 기획 · Android 구현",
+    actions: [
+      "장보기 경험을 묻는 설문을 설계하고 응답 150건을 분석했습니다.",
+      "상품을 보면서 용도와 조건을 물을 수 있도록 대화 흐름을 설계했습니다.",
+      "추천 상품의 상세 화면을 보고 돌아와도 대화와 추천 목록이 이어지도록 구현했습니다.",
+    ],
+    decision: "고객이 상품을 고르는 데 필요한 설명과 추천을 현재 보고 있는 상품에서 바로 요청할 수 있게 했습니다.",
+    result: "서비스 기획서와 발표자료, 상품 조회부터 질문·추천까지 연결한 Android 시제품을 완성했습니다.",
+    period: "2026.10.21–2026.11.13",
+    strengths: ["고객 조사", "대화형 쇼핑 기획", "Android 시제품 구현"],
+  },
+  {
     slug: "busan-eumgil",
     name: "부산이음길",
     serviceType: "보행약자 길안내 앱",
@@ -141,6 +164,12 @@ export const selectedProjects: PmProject[] = [
 
 export const workingPrinciples = [
   {
+    title: "상품 정보를 읽고도 선택이 어려운 이유를 살폈습니다",
+    text: "이보쇼 · 고객 설문 150건 분석, 용도에 맞춘 AI 상품 추천, Android 시제품 구현",
+    project: "이보쇼",
+    href: "/PM/ibosho/",
+  },
+  {
     title: "이동 조건을 묻고, 길안내의 기준을 정리했습니다",
     text: "부산이음길 · 기관 인터뷰, PRD, 지도·경로 연동",
     project: "부산이음길",
@@ -183,6 +212,7 @@ export const survey = {
 
 export const pmMedia = {
   previews: {
+    ibosho: { poster: "/pm-fnda/ibosho-app-entry.webp", video: "/pm-fnda/ibosho-app-entry.mp4" },
     aekkim: { poster: "/pm/previews/aekkim.webp", video: "/pm/previews/aekkim.mp4" },
     busan: { poster: "/pm/previews/busan.webp", video: "/pm/previews/busan.mp4" },
     smile: { poster: "/pm/previews/smile.webp", video: "/pm/previews/smile.mp4" },

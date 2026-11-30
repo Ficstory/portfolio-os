@@ -1,0 +1,37 @@
+.entrances {
+  display: grid;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 32px;
+  margin-top: 32px;
+}
+
+.entrances figure { min-width: 0; }
+.entrances h3, .barcode h3 {
+  margin: 0 0 14px;
+  color: var(--pm-text);
+  font-size: 19px;
+  line-height: 1.45;
+}
+
+.entrances figure > img, .barcode img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+figure.barcode {
+  display: grid;
+  grid-template-columns: minmax(110px, 170px) minmax(0, 1fr);
+  align-items: center;
+  gap: 28px;
+  margin-top: 32px;
+  padding-top: 28px;
+  border-top: 1px solid var(--pm-line);
+}
+
+.barcode figcaption { padding-top: 0; font-size: 15px; }
+
+@media (max-width: 640px) {
+  .entrances { grid-template-columns: 1fr; gap: 28px; }
+  figure.barcode { grid-template-columns: minmax(100px, 35%) minmax(0, 1fr); gap: 16px; }
+}

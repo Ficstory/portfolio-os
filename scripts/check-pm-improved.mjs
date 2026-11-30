@@ -17,9 +17,10 @@ for (const [file, expected] of records) {
 }
 
 const pmArchive = "/PM/archive/";
-const slugs = ["smile-game", "aekkim", "busan-eumgil", "play-pick"];
+const originalSlugs = ["busan-eumgil", "aekkim", "smile-game", "play-pick"];
+const slugs = ["ibosho", ...originalSlugs];
 const routes = [pmArchive, ...slugs.map((slug) => `/PM/${slug}/`)];
-const originals = ["/pm/", ...slugs.map((slug) => `/pm/${slug}/`)];
+const originals = ["/pm/", ...originalSlugs.map((slug) => `/pm/${slug}/`)];
 const maintenanceRoutes = ["/", "/PM/"];
 const pages = [...routes, ...originals, ...maintenanceRoutes, "/archive/", "/resume/", "/PM1/"];
 const cache = new Map();
@@ -45,7 +46,8 @@ for (const route of pages) {
   }
   if (routes.includes(route)) {
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
-    assert.ok(main.includes("MY ROLE") && main.includes("RESULT"), `${route}: role and result summary`);
+    const resultLabel = route === pmArchive ? "DECISION &amp; OUTPUT" : "RESULT";
+    assert.ok(main.includes("MY ROLE") && main.includes(resultLabel), `${route}: role and result summary`);
     assert.ok(!/TODO|2026\.XX|v2 테스트|개선 실험/.test(main), `${route}: no editing placeholders`);
     const ids = [...main.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, `${route}: unique main IDs`);
@@ -55,14 +57,14 @@ for (const route of pages) {
       }
     } else {
       const articles = [...main.matchAll(/<article\b[^>]*>([\s\S]*?)<\/article>/g)];
-      assert.equal(articles.length, 4, "four project cards");
+      assert.equal(articles.length, slugs.length, "one card per project");
       for (const [, article] of articles) {
-        assert.ok(article.indexOf("MY ROLE") >= 0 && article.indexOf("RESULT") > article.indexOf("MY ROLE"), "card role before result");
-        if (article.includes("<figure")) assert.ok(article.indexOf("RESULT") < article.indexOf("<figure"), "card result before media");
+        assert.ok(article.indexOf("MY ROLE") >= 0 && article.indexOf(resultLabel) > article.indexOf("MY ROLE"), "card role before result");
+        if (article.includes("<figure")) assert.ok(article.indexOf(resultLabel) < article.indexOf("<figure"), "card result before media");
       }
     }
     for (const match of main.matchAll(/<a\b[^>]*href="([^"]+)"/g)) {
-      assert.ok(!/^\/pm\/(?:$|#|(?:smile-game|aekkim|busan-eumgil|play-pick)\/(?:#|$))/.test(match[1]), `${route}: project navigation stays uppercase`);
+      assert.ok(!/^\/pm\/(?:$|#|(?:ibosho|smile-game|aekkim|busan-eumgil|play-pick)\/(?:#|$))/.test(match[1]), `${route}: project navigation stays uppercase`);
       assert.ok(!match[1].startsWith("/pm/sources/"), `${route}: unpublished source material is not linked`);
     }
     const resourceUrls = [...html.matchAll(/<(?:a|img|video|source|link|script)\b[^>]*(?:href|src)="([^"]+)"/g)].map((match) => match[1]);
@@ -88,9 +90,10 @@ for (const route of maintenanceRoutes) {
 assert.match(await read("/archive/"), /<main\b[^>]*data-portfolio-root/, "/archive/: original portfolio renders");
 
 const home = await read(pmArchive);
-assert.ok(home.includes("팀이 같은 기준으로 일하도록,"), "improved headline");
+const archiveHeadline = "고객의 이야기에서 시작해,";
+assert.ok(home.includes(archiveHeadline), "improved headline");
 assert.ok((await read("/pm/")).includes("화면을 구현했습니다."), "original headline");
-assert.ok(!(await read("/pm/")).includes("팀이 같은 기준으로 일하도록,"), "improved content does not leak to original");
+assert.ok(!(await read("/pm/")).includes(archiveHeadline), "improved content does not leak to original");
 const mainHome = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
 const positions = slugs.map((slug) => mainHome.indexOf(`id="${slug}"`));
 assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), "project order");

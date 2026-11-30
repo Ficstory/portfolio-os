@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ArrowRight, Check, FileCheck2, Settings2 } from "lucide-react";
 import { subscriptionFlow, survey } from "./content";
 import { PmVideoPreview } from "./PmVideoPreview";
@@ -111,6 +112,20 @@ export function BusanOnboardingVisual() {
 }
 
 export function ProjectVisual({ slug }: { slug: string }) {
+  if (slug === "ibosho") return (
+    <ol className={visual.iboshoScreens} aria-label="이보쇼에서 상품을 살펴보는 순서">
+      {[
+        ["ibosho-product", "상품 상세", "올리브유의 상품 정보와 가격을 확인하는 화면"],
+        ["ibosho-conversation", "상품에 대해 질문", "선택한 올리브유를 기준으로 질문을 이어가는 대화 화면"],
+        ["ibosho-recommendations", "함께 살 상품 확인", "대화 안에 연관 상품이 카드로 표시된 화면"],
+      ].map(([image, label, alt]) => (
+        <li key={image}>
+          <Image src={`/pm-fnda/${image}.png`} alt={alt} width={1440} height={3120} sizes="(max-width: 600px) 66vw, 220px" />
+          <span>{label}</span>
+        </li>
+      ))}
+    </ol>
+  );
   if (slug === "aekkim") return <AekkimVisual />;
   if (slug === "busan-eumgil") return <BusanVisual />;
   if (slug === "play-pick") return <div className={styles.playPickVisual}>
