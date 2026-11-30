@@ -3,10 +3,10 @@ id: til-2026-11-18-ssg-pp-voice-picking
 slug: ssg-pp-voice-picking
 date: 2026-11-18
 createdAt: 2026-11-18T10:12:24+09:00
-updatedAt: 2026-11-18T23:55:19+09:00
+updatedAt: 2026-11-30T10:09:18+09:00
 session: Future & Dream Academy 신세계아이앤씨 개인과제
 category: personal
-title: PP센터 피커를 위한 음성 AI 도우미 ‘쓱’ | 제안 근거자료
+title: [아이앤씨] PP센터 피커를 위한 음성 AI 도우미 ‘쓱’ | 제안 근거자료
 summary: 이마트 연제점 피커가 매대에서 비슷한 포장을 살피는 모습을 보고, 상품명을 말하면 위치 단서를 듣는 집품 지원을 제안했다. 고객 질문 뒤 원래 집품으로 돌아오는 흐름도 함께 설계했다.
 status: published
 isDemo: false
