@@ -213,6 +213,7 @@ export const survey = {
 export const pmMedia = {
   previews: {
     ibosho: { poster: "/pm-fnda/ibosho-app-entry.webp", video: "/pm-fnda/ibosho-app-entry.mp4" },
+    iboshoBarcode: { poster: "/pm-fnda/ibosho-barcode-preview.webp", video: "/pm-fnda/ibosho-barcode-demo.mp4" },
     aekkim: { poster: "/pm/previews/aekkim.webp", video: "/pm/previews/aekkim.mp4" },
     busan: { poster: "/pm/previews/busan.webp", video: "/pm/previews/busan.mp4" },
     smile: { poster: "/pm/previews/smile.webp", video: "/pm/previews/smile.mp4" },

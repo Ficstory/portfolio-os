@@ -16,20 +16,14 @@
 .captures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .captures figure, .entrances > * { min-width: 0; }
 .casePage figure figcaption { text-align: left; margin-top: 0; }
-.entrances h3, .barcode h3 {
+.entrances h3 {
   margin: 0 0 14px;
   color: var(--pm-text);
   font-size: 19px;
   line-height: 1.45;
 }
 
-.barcode {
-  margin-top: 32px;
-  padding-top: 28px;
-  border-top: 1px solid var(--pm-line);
-}
-
-.barcode > p { margin-bottom: 18px; color: var(--pm-muted); }
+.entrances .original { color: var(--pm-accent); text-decoration: underline; text-underline-offset: 3px; }
 
 @media (max-width: 640px) {
   .entrances, .captures { grid-template-columns: 1fr; gap: 28px; }

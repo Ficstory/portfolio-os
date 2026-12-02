@@ -20,10 +20,10 @@ export function PmIboshoCase({ project }: { project: PmProject }) {
       <CaseBody labels={{ problem: "고객조사 과정", decision: "서비스 진입점", collaboration: "팀 프로젝트에서 맡은 일" }}>
         <CaseSection id="problem" label="고객조사 과정" title="정보를 찾은 뒤에도 장바구니에 담기가 망설여졌습니다.">
           <p>장을 볼 때는 포장과 후기를 읽고도 선택이 어려울 때가 있습니다. 올리브유의 특징을 알아도 샐러드에 뿌려 먹기에 적당한지는 따로 판단해야 합니다. 설문에서는 고객이 장을 보며 어떤 어려움을 겪었고, 정보를 찾아본 뒤 궁금한 점이 얼마나 풀렸는지 물었습니다.</p>
-          <p>최근 3개월 안에 대형마트를 방문했는지 먼저 물었습니다. 장을 보며 어려움을 겪은 응답자에게는 가장 최근의 한 장면을 떠올려 달라고 했습니다. 이어서 무엇이 어려웠는지, 어떻게 해결하려 했는지, 그 뒤 구매를 결정할 수 있었는지 순서대로 물었습니다.</p>
+          <p>온라인 설문에서는 최근 3개월 안에 대형마트를 방문했는지, 장을 보며 무엇이 어려웠는지, 어떻게 해결하려 했는지 물었습니다. 11월 8일에는 팀원 5명이 이마트 연제점에서 고객이 가격표와 행사 조건을 확인하고 상품을 고르는 과정을 살폈습니다. 현장 기록 31건에는 고객 인터뷰 8건이 포함돼 있습니다.</p>
           <div className={entry.captures}>
-            <Capture file="survey-flow" width={1075} height={1252} alt="방문·구매 경험에 따라 어려움과 해결 경험 문항으로 이동하는 설문 분기표" caption="설문 설계서 4쪽 · 방문 경험과 구매 역할에 따라 응답자가 받을 질문을 나눴습니다." />
-            <Capture file="survey-questions" width={1080} height={1200} alt="어려웠던 점, 시도한 행동, 해결 정도를 차례로 묻는 설계 문항과 보기" caption="설문 설계서 8쪽 · 설계 당시의 질문과 보기입니다. 실제 조사에서는 불편을 최대 두 개, 해결 행동은 여러 개 고를 수 있었습니다." />
+            <Capture file="final-research" width={1600} height={900} alt="온라인 설문 150명과 인터뷰 8건을 포함한 현장 관찰 31건의 조사 방법" caption="용인 최종 발표 31쪽 · 설문에서는 불편과 해결 행동을, 매장에서는 상품 앞에서 무엇을 확인하는지 조사했습니다." />
+            <Capture file="final-fieldwork" width={1600} height={900} alt="부산 후보 점포 5곳의 반경 5km와 겹치는 행정동에서 50대 여성 거주 규모를 비교한 표" caption="용인 최종 발표 32쪽 · 후보 점포 5곳 중 주변에 50대 여성이 가장 많이 거주하는 연제점을 조사 장소로 골랐습니다." />
           </div>
         </CaseSection>
         <CaseSection id="evidence" title="장보기에 어려움을 겪은 110명 중 57명은 판단할 정보가 더 필요했습니다.">
@@ -35,27 +35,27 @@ export function PmIboshoCase({ project }: { project: PmProject }) {
           <p>어려움을 겪은 110명 중 65명은 직원에게 물었고, 38명은 포장이나 매장 안내를 확인했고, 35명은 인터넷을 검색했습니다. 한 사람이 여러 행동을 고를 수 있었습니다. 다음 질문에서는 궁금증이 어느 정도 풀렸지만 구매를 결정하기에는 부족했다고 답한 사람이 57명이었습니다.</p>
           <p>지인과 가족을 중심으로 모은 응답입니다. 팀은 이 결과를 바탕으로 고객이 손에 든 상품을 자기 용도에 맞춰 물어볼 수 있는 흐름을 설계했습니다.</p>
           <div className={entry.captures}>
-            <Capture file="responses" width={1600} height={900} alt="직원 문의 65명, 포장·매장 안내 38명, 인터넷 검색 35명을 비교한 막대그래프" caption="발표자료 9쪽 · 어려움을 겪은 110명이 시도한 해결 행동입니다. 복수응답으로 집계했습니다." />
-            <Capture file="decision" width={1600} height={900} alt="어느 정도 해결됐지만 구매 판단이 어려웠다고 답한 57명, 어려움 경험자 110명의 51.8%" caption="발표자료 10쪽 · 51.8%의 분모는 어려움을 겪은 110명입니다." />
+            <Capture file="final-responses" width={1600} height={900} alt="직원 문의 65명, 포장·매장 안내 38명, 인터넷 검색 35명을 비교한 막대그래프" caption="용인 최종 발표 7쪽 · 어려움을 겪은 110명이 시도한 해결 행동입니다. 복수응답으로 집계했습니다." />
+            <Capture file="final-decision" width={1600} height={900} alt="어느 정도 해결됐지만 구매 판단이 어려웠다고 답한 57명, 어려움 경험자 110명의 51.8%" caption="용인 최종 발표 8쪽 · 51.8%의 분모는 어려움을 겪은 110명입니다." />
           </div>
         </CaseSection>
         <CaseSection id="decision" label="서비스 진입점" title="앱에서는 홈에서, 매장에서는 매대 앞에서 질문을 시작합니다.">
-          <p>이마트 앱을 이미 열었다면 홈에서 이보쇼를 누르고, 장을 보다가 궁금해졌다면 매대의 QR을 찍도록 기획했습니다. 발표에서는 두 장면을 이렇게 보여줬습니다.</p>
+          <p>이마트 앱을 열었다면 홈에서 이보쇼를 눌러 질문합니다. 매장에서는 매대 QR로 접속하거나, 이미 고른 상품의 포장 바코드를 비춰 상품을 찾을 수 있도록 설계했습니다.</p>
           <div className={entry.entrances}>
             <figure>
               <h3>앱 홈에서 이보쇼 열기</h3>
               <PmVideoPreview file="ibosho" name="이보쇼 앱 홈 진입" description="이마트 앱 홈에서 이보쇼를 열고 ‘이보쇼 넌 누구야?’라고 묻자, 상품 찾기와 비교를 도와준다는 답변이 나타납니다." width={750} height={810} loop={false} wide />
-              <figcaption>발표 시연 · 4초. 홈 화면에서 첫 질문과 답변까지 이어집니다.</figcaption>
+              <figcaption>용인 최종 발표 16쪽 · 홈 화면에서 첫 질문과 답변까지 이어집니다.</figcaption>
             </figure>
-            <div>
-              <h3>매대에서 QR로 질문하기</h3>
-              <Capture file="shelf-qr" width={840} height={560} alt="올리브유 매대에서 고객이 ‘샐러드에 쓸 올리브유를 찾고 계신가요?’라고 적힌 안내판의 QR을 찍는 시안" caption="매대 안내물 시안 · 어떤 상품을 살지 정하기 전, 안내판의 질문을 읽고 QR을 찍어 대화를 시작합니다." />
-            </div>
+            <figure id="barcode">
+              <h3>이미 손에 든 상품은 바코드로 찾기</h3>
+              <PmVideoPreview file="iboshoBarcode" name="링귀니 바코드 스캔" description="매장에서 링귀니 포장을 돌려 뒷면 바코드를 비추면 5K프라이스 링귀니 500g 상품 카드와 이보쇼의 확인 답변이 뜹니다." width={504} height={1048} loop />
+              <figcaption>용인 최종 발표 20쪽 · 링귀니 포장을 돌려 바코드를 읽고 상품을 확인하는 5.4초 현장 촬영입니다. <a className={entry.original} href="/pm-fnda/ibosho-barcode-original.gif" target="_blank" rel="noreferrer">원본 GIF 열기 (새 창)</a></figcaption>
+            </figure>
           </div>
-          <div className={entry.barcode}>
-            <h3>이미 손에 든 상품은 바코드로 찾기</h3>
-            <p>포장 바코드를 비추면 상품명과 용량이 뜹니다. 고객은 이름을 다시 입력할 필요 없이 그 상품을 두고 “샐러드에 써도 될까?”라고 물을 수 있습니다.</p>
-            <Capture file="scan-detail" width={1600} height={900} alt="올리브유 병의 바코드를 비추는 휴대폰 화면과 스캔 결과인 피코크 올리브오일 500ml 상품 카드" caption="발표자료 22쪽 · 카메라에 비춘 포장과 스캔으로 찾은 상품 카드를 함께 볼 수 있습니다." />
+          <div className={entry.captures}>
+            <Capture file="final-scan-detail" width={1600} height={900} alt="링귀니 포장 뒷면의 바코드와 5K프라이스 링귀니 500g 상품 카드가 함께 보이는 장표" caption="용인 최종 발표 20쪽 · 스캔으로 찾은 상품명과 용량을 확인한 뒤 그 상품에 대해 질문할 수 있습니다." />
+            <Capture file="final-entry-channels" width={1600} height={900} alt="이마트 앱 홈과 매대 QR로 접속한 뒤 글·음성·바코드를 선택해 첫 질문을 하는 흐름" caption="용인 최종 발표 46쪽 · 앱 홈과 매대 QR에서 첫 질문까지 필요한 동의와 입력 단계를 정리했습니다." />
           </div>
         </CaseSection>
         <CaseSection id="action" title="“같이 살 상품”을 물으면 방금 본 상품을 기준으로 추천합니다.">
