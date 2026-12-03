@@ -60,6 +60,7 @@ export function CaseHero({ project }: { project: PmProject }) {
           <h2 id="result-title">남긴 결과</h2>
           <dl className={styles.resultSplit}>
             <div><dt>산출물</dt><dd>{personalResult}</dd></div>
+            {project.award && <div><dt>수상</dt><dd>{project.award}</dd></div>}
           </dl>
         </section>
       </div>
