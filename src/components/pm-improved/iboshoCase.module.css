@@ -25,6 +25,13 @@
 
 .entrances .original { color: var(--pm-accent); text-decoration: underline; text-underline-offset: 3px; }
 
+.casePage .subheading {
+  margin: 32px 0 10px;
+  color: var(--pm-text);
+  font-size: 20px;
+  line-height: 1.45;
+}
+
 @media (max-width: 640px) {
   .entrances, .captures { grid-template-columns: 1fr; gap: 28px; }
 }
