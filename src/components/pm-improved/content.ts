@@ -31,7 +31,7 @@ export const selectedProjects: PmProject[] = [
     headline: "바코드로 상품을 찾고, 함께 살 상품을 추천하는 에이전틱 AI",
     subtitle: "고객이 매장에서 링귀니의 바코드를 비추면 이보쇼가 상품을 식별합니다. 이어서 소스를 물으면 방금 고른 면과 고객의 취향을 바탕으로 어울리는 상품을 추천합니다.",
     category: "신세계 FNDA · 고객경험 기획",
-    award: "FNDA 프로젝트 우수상 · 팀 수상",
+    award: "FNDA 산업융합 프로젝트 우수상 · 팀 수상",
     title: ["매장에서 상품을 식별하고", "함께 살 상품을 추천하는 에이전틱 AI"],
     summary: "상품 상세에서 질문하면 선택한 상품과 사용 목적을 바탕으로 설명과 추천을 이어갑니다.",
     contribution: "팀장 · 고객 조사 · 서비스 기획 · Android 구현 · 최종 발표",

@@ -59,8 +59,8 @@ export const activities: readonly ResumeEntry[] = [
 
 export const awards = [
   {
-    title: "신세계 퓨처앤드림아카데미 2차 프로젝트 우수상 · 이보쇼",
-    meta: "2026년 · 팀 수상",
+    title: "FNDA 산업융합 프로젝트 우수상 · 이보쇼",
+    meta: "2026.12 · 팀 수상",
     href: "/PM/ibosho/",
   },
   {
