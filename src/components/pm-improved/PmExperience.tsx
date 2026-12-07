@@ -78,7 +78,7 @@ export function PmExperience() {
           <a className={styles.resumePrimary} href={pmResume.pdfPath} target="_blank" rel="noopener noreferrer">
             이력서 보기 (PDF)<ArrowUpRight size={18} aria-hidden="true" /><span className={shell.visuallyHidden}>새 탭에서 열림</span>
           </a>
-          <a className={styles.resumeSecondary} download={pmResume.wordFilename} href={pmResume.wordPath}>Word 원본 다운로드</a>
+          <a className={styles.resumeSecondary} download={pmResume.wordFilename} href={pmResume.wordPath}>이전 이력서 다운로드 (Word)</a>
           <span className={styles.resumeFormat}>PDF · 새 탭 / Word · 다운로드</span>
         </div>
       </div>
