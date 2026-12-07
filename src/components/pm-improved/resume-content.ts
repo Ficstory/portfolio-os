@@ -32,9 +32,10 @@ export const education: readonly ResumeEntry[] = [
     detail: "총 1,628시간 · 코딩·알고리즘 및 SW·AI 프로젝트",
   },
   {
-    title: "수강 중",
+    title: "2기 수료",
     organization: "신세계 퓨처앤드림아카데미",
-    detail: "고객의 상품 선택과 구매 행동을 데이터로 이해하기 위한 학습",
+    period: "2026.09–2026.12",
+    detail: "부산대 과정 · 총 400시간 · 고객 조사 및 유통 서비스 기획",
   },
 ];
 
@@ -55,6 +56,19 @@ export const activities: readonly ResumeEntry[] = [
     period: "2022.02–2022.12",
   },
 ];
+
+export const awards = [
+  {
+    title: "신세계 퓨처앤드림아카데미 2차 프로젝트 우수상 · 이보쇼",
+    meta: "2026년 · 팀 수상",
+    href: "/PM/ibosho/",
+  },
+  {
+    title: "SSAFY 특화 프로젝트 우수상 · 애낌 AEKKIM",
+    meta: "2026.03 · 팀 수상",
+    href: "/PM/aekkim/",
+  },
+] as const;
 
 export const skills = [
   { label: "개발", items: "Python, Django, Kotlin, Jetpack Compose" },

@@ -1,7 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 
-import { activities, career, education, skills, type ResumeEntry } from "./resume-content";
+import { activities, awards, career, education, skills, type ResumeEntry } from "./resume-content";
 import { pmResume } from "./resume";
 import styles from "./experience.module.css";
 import shell from "./pm.module.css";
@@ -53,13 +53,17 @@ export function PmExperience() {
         <section className={styles.group} aria-labelledby="award-heading">
           <h3 id="award-heading" className={styles.groupTitle}>수상</h3>
           <div className={styles.records}>
-            <div className={styles.award}>
-              <div>
-                <p className={styles.awardTitle}>SSAFY 특화 프로젝트 우수상 · 애낌 AEKKIM</p>
-                <p className={styles.awardMeta}>2026.03 · 팀 수상</p>
+            {awards.map((award) => (
+              <div key={award.href} className={styles.award}>
+                <div>
+                  <p className={styles.awardTitle}>{award.title}</p>
+                  <p className={styles.awardMeta}>{award.meta}</p>
+                </div>
+                <Link href={award.href} className={styles.awardLink} aria-label={`${award.title} 프로젝트 보기`}>
+                  프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" />
+                </Link>
               </div>
-              <Link href="/PM/aekkim/" className={styles.awardLink}>프로젝트 보기 <ArrowUpRight size={16} aria-hidden="true" /></Link>
-            </div>
+            ))}
           </div>
         </section>
 
