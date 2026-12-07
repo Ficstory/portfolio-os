@@ -27,9 +27,9 @@ const completedCourses: Record<string, { period: string; hours: number; curricul
     curriculum: "코딩·알고리즘 학습 및 SW·AI 프로젝트 수행",
   },
   "신세계 퓨처앤드림아카데미 FNDA": {
-    period: "2026.09.09–2026.12.02",
+    period: "2026.09–2026.12",
     hours: 400,
-    curriculum: "고객 설문 설계·분석, 시장조사 결과를 반영한 서비스 기획안 작성 실습",
+    curriculum: "시장조사, 고객조사, 리테일 현장 고객경험 개선 프로젝트",
   },
 };
 
@@ -268,7 +268,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
           <section className={fndaStyles.awards} aria-label="수상">
             <h3>AWARDS</h3>
             <dl>
-              <div><dt>이보쇼</dt><dd>신세계 FNDA 2차 프로젝트 우수상</dd></div>
+              <div><dt>이보쇼</dt><dd>FNDA 산업융합 프로젝트 우수상 · 2026.12 · 팀 수상</dd></div>
               <div><dt>애낌</dt><dd>{aekkimAward}</dd></div>
             </dl>
           </section>

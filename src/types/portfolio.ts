@@ -96,6 +96,8 @@ export type ResumeSummary = {
   strengths: string[];
   projectHighlights: {
     projectId: string;
+    title?: string;
+    href?: string;
     summary: string;
   }[];
   techSummary: string[];

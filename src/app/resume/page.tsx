@@ -105,8 +105,8 @@ export default function ResumePage() {
                 key={highlight.projectId}
               >
                 <h3 className="text-sm font-bold text-slate-950 dark:text-white">
-                  <Link className="underline underline-offset-4" href={`/pm/${highlight.projectId}/`}>
-                  {projectTitleById.get(highlight.projectId) ??
+                  <Link className="underline underline-offset-4" href={highlight.href ?? `/pm/${highlight.projectId}/`}>
+                  {highlight.title ?? projectTitleById.get(highlight.projectId) ??
                     highlight.projectId}
                   </Link>
                 </h3>

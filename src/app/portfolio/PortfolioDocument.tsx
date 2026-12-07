@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
+import { pmResume } from "@/components/pm-improved/resume";
 import PrintToolbar from "./PrintToolbar";
 import reportPage from "./assets/civic-report-37.png";
 import styles from "./document.module.css";
@@ -48,7 +49,7 @@ export default function PortfolioDocument({ projects }: { projects: Project[] })
           <ol className={styles.contents}>
             <li><a href="#experience"><span>자료 분석·문서 작성·대외 협의</span><strong>부산참여연대 경력</strong><small>02</small></a></li>
             <li><a href="#aekkim"><span>조사·기획·UX·개발</span><strong>애낌 · 부산이음길 · 웃지마게임 · PlayPick</strong><small>03–06</small></a></li>
-            <li><a href="#about"><span>교육과 활동</span><strong>SSAFY 수료 · 신세계 FNDA 2기 교육 중</strong><small>07</small></a></li>
+            <li><a href="#about"><span>교육과 활동</span><strong>SSAFY 수료 · 신세계 FNDA 2기 수료</strong><small>07</small></a></li>
           </ol>
         </div>
       </Page>
@@ -114,15 +115,15 @@ export default function PortfolioDocument({ projects }: { projects: Project[] })
         <h2 className={styles.pageTitle}>배움과 참여를 이어가고 있습니다.</h2>
         <div className={styles.backgroundGrid}>
           <div><h3 className={styles.columnTitle}>교육</h3><dl className={styles.entries}>
-            <div><dt>신세계 Future &amp; Dream Academy (FNDA) 2기</dt><dd>부산대 과정 · 2026.09.09–현재 교육 중<br />리테일·고객경험·데이터/AI 활용<br /><strong>2026.12.02 수료 예정</strong></dd></div>
+            <div><dt>신세계 Future &amp; Dream Academy (FNDA) 2기</dt><dd>2026.09–2026.12 · 400시간 수료<br />시장조사, 고객조사, 리테일 현장 고객경험 개선 프로젝트</dd></div>
             <div><dt>삼성 청년 SW·AI 아카데미 (SSAFY)</dt><dd>2025.07–2026.06 · 1,628시간 수료</dd></div>
             <div><dt>국립한국해양대학교 동아시아학과</dt><dd>2022.08 졸업 · 국제지역학사</dd></div>
-          </dl></div>
+          </dl><h3 className={styles.columnTitle}>수상</h3><dl className={styles.entries}><div><dt>FNDA 산업융합 프로젝트 우수상</dt><dd>2026.12 · 이보쇼 · 팀 수상</dd></div></dl></div>
           <div><h3 className={styles.columnTitle}>대외활동</h3><dl className={styles.entries}>
-            <div><dt>부산진구 청년네트워크 위원</dt><dd>2025.02–2025.12</dd></div><div><dt>부산진구 의정비심의위원회 위원</dt><dd>2024.02–2025.01</dd></div><div><dt>부산청년정책네트워크 참여자</dt><dd>2022.02–2022.12</dd></div>
+            <div><dt>부산진구 청년네트워크 위원</dt><dd>2025.02–2025.12</dd></div><div><dt>부산진구 의정비심의위원회 위원</dt><dd>2024.02–2025.01</dd></div><div><dt>부산청년정책네트워크 위원 위촉</dt><dd>2022.02–2022.12</dd></div>
           </dl><h3 className={`${styles.columnTitle} ${styles.toolsTitle}`}>활용 도구</h3><p className={styles.tools}>Figma · Notion · Jira · Git<br />Python · Django · Kotlin · Jetpack Compose</p></div>
         </div>
-        <div id="contact" className={styles.contact}><a href="mailto:dlwo4367@gmail.com">dlwo4367@gmail.com</a><a href="https://github.com/Ficstory">GitHub ↗</a><a href="/PM/">PM 상세 포트폴리오 ↗</a></div>
+        <div id="contact" className={styles.contact}><a href="mailto:dlwo4367@gmail.com">dlwo4367@gmail.com</a><a href="https://github.com/Ficstory">GitHub ↗</a><a href="/PM/">PM 상세 포트폴리오 ↗</a><a href={pmResume.pdfPath}>PM 이력서 PDF ↗</a></div>
       </Page>
     </main>
   </div>;

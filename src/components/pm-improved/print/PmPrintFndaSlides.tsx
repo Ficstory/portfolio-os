@@ -27,7 +27,7 @@ export const fndaSlides: PrintSlide[] = [
           <div><dt>결과물</dt><dd>기획서 · Android 앱 · 발표자료</dd></div>
           <div><dt>내 역할</dt><dd>설문 설계·조사·분석 / 서비스·UI 기획 / 시제품 구현·개선</dd></div>
         </dl>
-        <p className={base.teamResult}>신세계 FNDA 2차 프로젝트 우수상</p>
+        <p className={base.teamResult}>FNDA 산업융합 프로젝트 우수상 · 2026.12 · 팀 수상</p>
       </div>
       <div className={styles.phones}>
         <Shot src={barcodeResult.src} width={barcodeResult.width} height={barcodeResult.height} alt="포장 바코드 아래에 인식한 상품의 사진·이름·용량이 카드로 표시된 시제품 화면" caption="바코드로 상품 찾기" />

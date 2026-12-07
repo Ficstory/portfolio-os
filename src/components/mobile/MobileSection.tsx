@@ -402,7 +402,7 @@ function ResumeContent() {
               key={highlight.projectId}
             >
               <h3 className="text-sm font-bold text-slate-950 dark:text-white">
-                {projectTitleById.get(highlight.projectId) ?? highlight.projectId}
+                {highlight.title ?? projectTitleById.get(highlight.projectId) ?? highlight.projectId}
               </h3>
               <p className="mt-2 text-sm leading-6 text-slate-700 dark:text-slate-200">
                 {highlight.summary}
