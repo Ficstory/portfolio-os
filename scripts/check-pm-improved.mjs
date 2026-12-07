@@ -16,13 +16,12 @@ for (const [file, expected] of records) {
   assert.equal(hash(await readFile(path.join(root, currentFile))), expected, `protected original changed: ${file}`);
 }
 
-const pmArchive = "/PM/archive/";
+const pmHome = "/PM/";
 const originalSlugs = ["busan-eumgil", "aekkim", "smile-game", "play-pick"];
 const slugs = ["ibosho", ...originalSlugs];
-const routes = [pmArchive, ...slugs.map((slug) => `/PM/${slug}/`)];
+const routes = [pmHome, ...slugs.map((slug) => `/PM/${slug}/`)];
 const originals = ["/pm/", ...originalSlugs.map((slug) => `/pm/${slug}/`)];
-const maintenanceRoutes = ["/", "/PM/"];
-const pages = [...routes, ...originals, ...maintenanceRoutes, "/archive/", "/resume/", "/PM1/"];
+const pages = [...routes, ...originals, "/resume/", "/PM1/"];
 const cache = new Map();
 const targets = new Set();
 const external = new Set();
@@ -46,12 +45,12 @@ for (const route of pages) {
   }
   if (routes.includes(route)) {
     const main = html.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
-    const resultLabel = route === pmArchive ? "DECISION &amp; OUTPUT" : "RESULT";
+    const resultLabel = route === pmHome ? "DECISION &amp; OUTPUT" : "RESULT";
     assert.ok(main.includes("MY ROLE") && main.includes(resultLabel), `${route}: role and result summary`);
     assert.ok(!/TODO|2026\.XX|v2 테스트|개선 실험/.test(main), `${route}: no editing placeholders`);
     const ids = [...main.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
     assert.equal(new Set(ids).size, ids.length, `${route}: unique main IDs`);
-    if (route !== pmArchive) {
+    if (route !== pmHome) {
       for (const section of ["problem", "evidence", "decision", "action", "collaboration", "result", "learning"]) {
         assert.ok(ids.includes(section), `${route}: ${section} section`);
       }
@@ -79,27 +78,25 @@ for (const route of pages) {
     }
   }
 }
-for (const route of maintenanceRoutes) {
-  const html = await read(route);
-  assert.match(html, /<h1>현재 포트폴리오 <span[^>]*>수정 중<\/span>에 있습니다\.<\/h1>/, `${route}: maintenance heading`);
-  assert.ok(html.includes("좋은 모습으로 다시 찾아뵙겠습니다.<br/>감사합니다."), `${route}: maintenance message`);
-  assert.ok(html.includes("이재호 드림"), `${route}: signature`);
-  assert.ok(html.includes('src="/maintenance/under-construction.webp"'), `${route}: construction photo`);
-  assert.ok(!/<main\b[^>]*(?:data-portfolio-root|id="pm-content")/.test(html), `${route}: archive content is absent`);
+for (const route of ["/", "/archive/", "/PM/archive/"]) {
+  const response = await fetch(new URL(route + "?from=shared", origin), { redirect: "manual" });
+  assert.equal(response.status, 308, `${route}: permanent redirect`);
+  const location = new URL(response.headers.get("location"), origin);
+  assert.equal(location.pathname, pmHome, `${route}: redirects to PM home`);
+  assert.equal(location.search, "?from=shared", `${route}: query preserved`);
 }
-assert.match(await read("/archive/"), /<main\b[^>]*data-portfolio-root/, "/archive/: original portfolio renders");
 
-const home = await read(pmArchive);
-const archiveHeadline = "고객의 이야기에서 시작해,";
-assert.ok(home.includes(archiveHeadline), "improved headline");
+const home = await read(pmHome);
+const pmHeadline = "고객의 이야기에서 시작해,";
+assert.ok(home.includes(pmHeadline), "improved headline");
 assert.ok((await read("/pm/")).includes("화면을 구현했습니다."), "original headline");
-assert.ok(!(await read("/pm/")).includes(archiveHeadline), "improved content does not leak to original");
+assert.ok(!(await read("/pm/")).includes(pmHeadline), "improved content does not leak to original");
 const mainHome = home.match(/<main\b[^>]*>([\s\S]*?)<\/main>/)?.[1] || "";
 const positions = slugs.map((slug) => mainHome.indexOf(`id="${slug}"`));
 assert.ok(positions.every((position, i) => position >= 0 && (i === 0 || position > positions[i - 1])), "project order");
 
 const redirectChecks = [];
-for (const route of ["/PM", pmArchive.slice(0, -1), ...slugs.map((slug) => `/PM/${slug}`)]) {
+for (const route of ["/PM", ...slugs.map((slug) => `/PM/${slug}`)]) {
   const response = await fetch(new URL(`${route}?from=case-check`, origin), { redirect: "manual" });
   assert.ok([307, 308].includes(response.status), `${route}: slash redirect`);
   const location = new URL(response.headers.get("location"), origin);

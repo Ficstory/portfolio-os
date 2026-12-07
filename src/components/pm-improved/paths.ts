@@ -1,1 +1,1 @@
-export const pmArchivePath = "/PM/archive/";
+export const pmHomePath = "/PM/";
