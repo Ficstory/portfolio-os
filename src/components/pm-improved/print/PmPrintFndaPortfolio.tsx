@@ -26,7 +26,7 @@ const completedCourses: Record<string, { period: string; hours: number; curricul
     hours: 1628,
     curriculum: "코딩·알고리즘 학습 및 SW·AI 프로젝트 수행",
   },
-  "신세계 퓨처앤드림아카데미": {
+  "신세계 퓨처앤드림아카데미 FNDA": {
     period: "2026.09.09–2026.12.02",
     hours: 400,
     curriculum: "고객 설문 설계·분석, 시장조사 결과를 반영한 서비스 기획안 작성 실습",

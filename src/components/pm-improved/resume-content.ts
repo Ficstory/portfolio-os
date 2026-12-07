@@ -32,10 +32,10 @@ export const education: readonly ResumeEntry[] = [
     detail: "총 1,628시간 · 코딩·알고리즘 및 SW·AI 프로젝트",
   },
   {
-    title: "2기 수료",
-    organization: "신세계 퓨처앤드림아카데미",
+    title: "수료",
+    organization: "신세계 퓨처앤드림아카데미 FNDA",
     period: "2026.09–2026.12",
-    detail: "부산대 과정 · 총 400시간 · 고객 조사 및 유통 서비스 기획",
+    detail: "총 400시간 · 고객 조사 및 유통 서비스 기획(2기 부산대 과정)",
   },
 ];
 
@@ -51,7 +51,7 @@ export const activities: readonly ResumeEntry[] = [
     period: "2024.02–2025.01",
   },
   {
-    title: "2022 청년거버넌스 참여자",
+    title: "위원 위촉",
     organization: "부산청년정책네트워크",
     period: "2022.02–2022.12",
   },
