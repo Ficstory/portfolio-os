@@ -30,7 +30,7 @@
 .implementation .phone { width: 47mm; }
 .implementation .phone img { height: 102mm; }
 .implementationCopy { display: grid; gap: var(--space-row); }
-.callout { padding: var(--space-row) 4mm; border-left: var(--rule-accent); background: var(--print-blue-surface); }
+.callout { padding: var(--space-row) 4mm; border-left: var(--rule-accent); background: var(--print-surface); }
 .callout strong { display: block; margin-bottom: var(--space-text); color: var(--print-ink); font: var(--font-body-strong); letter-spacing: 0; }
 .callout p { color: var(--print-text); font: var(--font-body); letter-spacing: 0; }
 .awards h3 { margin-bottom: var(--space-text); color: var(--print-accent); font: var(--font-label); letter-spacing: var(--tracking-label); }

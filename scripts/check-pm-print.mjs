@@ -1,4 +1,5 @@
 import assert from "node:assert/strict";
+import { createHash } from "node:crypto";
 import { createRequire } from "node:module";
 import { mkdir, readFile, writeFile } from "node:fs/promises";
 import os from "node:os";
@@ -23,7 +24,30 @@ const check = (condition, label) => { assert.ok(condition, label); report.checks
 const normalize = (text) => text.replace(/\s+/g, " ").trim();
 // The authorized resume edit removed this exact GPA suffix; keep every other baseline character strict.
 const normalizeBaselineText = (text) => normalize(text).replace(" · 평점 3.74/4.5", "");
-const expected = [null, "J-OS", "J-OS", "J-OS", "부산이음길", "부산이음길", "부산이음길", "애낌", "애낌", "애낌", "웃지마게임", "웃지마게임", "웃지마게임", null];
+const expectedIds = [
+  "pm-print-cover", "pm-print-ibosho-intro", "pm-print-ibosho-research", "pm-print-ibosho-implementation",
+  "pm-print-jos-intro", "pm-print-jos-memory", "pm-print-jos-execution",
+  "pm-print-busan-intro", "pm-print-busan-planning", "pm-print-busan-map",
+  "pm-print-aekkim-intro", "pm-print-aekkim-interface", "pm-print-experience-contact",
+];
+const expected = [null, "이보쇼", "이보쇼", "이보쇼", "J-OS", "J-OS", "J-OS", "부산이음길", "부산이음길", "부산이음길", "애낌", "애낌", null];
+const expectedImages = [
+  [], [/^\/_next\/static\/media\/ibosho-barcode-result\.[^/]+\.webp$/, "/pm-fnda/ibosho-conversation.png"],
+  [], ["/pm-fnda/ibosho-recommendations.png"], ["/pm-improved/evidence/jos-report-fixture.png"], [], [],
+  ["/pm-improved/evidence/busan-route-map.png", "/pm/busan-low-vision.png"],
+  ["/pm-improved/evidence/busan-mvp-meeting.png"], ["/pm-improved/evidence/busan-route-map.png"],
+  ["/pm-improved/evidence/aekkim-dashboard-original.jpg", "/pm-improved/evidence/aekkim-promotion-original.jpg"],
+  ["/pm-improved/evidence/aekkim-candidate-list-demo.png"], [],
+];
+const approvedReport = process.env.PM_PRINT_APPROVED_REPORT
+  ? JSON.parse(await readFile(process.env.PM_PRINT_APPROVED_REPORT, "utf8")) : null;
+const approvedSlides = approvedReport?.routes?.find(entry => entry.slides?.length === expectedIds.length)?.slides;
+if (approvedReport) assert.ok(approvedSlides, "approved report must contain the 13-page DOM snapshot");
+report.approvedBaseline = process.env.PM_PRINT_APPROVED_REPORT || "not supplied; cross-route content and fixed asset/section assertions only";
+const signature = slides => slides.map(slide => ({
+  id: slide.id, text: normalize(slide.textContent ?? slide.text), footer: normalize(slide.footer),
+  images: slide.images.map(({ src, alt, caption, sha256 }) => ({src, alt, caption, sha256})),
+}));
 async function ready(page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
@@ -39,7 +63,7 @@ try {
     const response = await page.goto(new URL(route, origin).href, { waitUntil: "networkidle" });
     check(response.status() === 200, `${route}: direct HTTP 200`);
     const source = await response.text();
-    check((source.match(/data-pm-slide(?:=|\s|>)/g) || []).length === 14, `${route}: all 14 slides server-rendered`);
+    check((source.match(/data-pm-slide(?:=|\s|>)/g) || []).length === expectedIds.length, `${route}: all 13 slides server-rendered`);
     await ready(page);
     check(await page.evaluate(() => window.scrollY === 0), `${route}: print prepared without scrolling`);
     if (route === pmHome) {
@@ -69,24 +93,49 @@ try {
         return box.left < rect.left - 1 || box.top < rect.top - 1 || box.right > rect.right + 1 || box.bottom > rect.bottom + 1
           ? [{ tag: element.tagName, text: (element.textContent || "").slice(0, 100), x: box.x - rect.x, y: box.y - rect.y, width: box.width, height: box.height }] : [];
       });
-      return { id: slide.id, title: slide.querySelector("h2")?.textContent, text: slide.innerText, width: rect.width, height: rect.height,
+      return { id: slide.id, title: slide.querySelector("h2")?.textContent, text: slide.innerText, textContent: slide.textContent, footer: slide.querySelector("footer")?.textContent, width: rect.width, height: rect.height,
         scrollWidth: slide.scrollWidth, scrollHeight: slide.scrollHeight, bounds,
         contentBottom: slide.querySelector('[data-pm-slide-content]')?.getBoundingClientRect().bottom - rect.top,
         footerTop: slide.querySelector('footer')?.getBoundingClientRect().top - rect.top,
-        images: [...slide.querySelectorAll("img")].map(image => ({src: new URL(image.src).pathname, width:image.naturalWidth, height:image.naturalHeight, loading:image.loading})),
+        images: [...slide.querySelectorAll("img")].map(image => ({src: new URL(image.src).pathname, width:image.naturalWidth, height:image.naturalHeight, loading:image.loading, alt:image.alt, caption:image.closest("figure")?.querySelector("figcaption")?.textContent || ""})),
         bodyFonts: [...slide.querySelectorAll("p,li,dd,td")].map(element => ({text: element.textContent.slice(0, 60), size: parseFloat(getComputedStyle(element).fontSize)})) };
     }));
     report.routes.push({ route, slides });
-    check(slides.length === 14, `${route}: 14 DOM slides`);
-    check(!slides.some(slide => slide.text.includes("Play Pick")), `${route}: Play Pick removed from print deck`);
-    check(slides[9].images[0].src === "/pm-improved/evidence/aekkim-candidate-list-demo.png", `${route}: former page 7 uses populated candidate-list capture`);
-    const busanText = normalize(slides.slice(4, 7).map(slide => slide.text).join(" "));
-    const aekkimText = normalize(slides.slice(7, 10).map(slide => slide.text).join(" "));
-    check(busanText.includes("애자일") && busanText.includes("본인 문서 변경 커밋") && /29\s*건/.test(busanText) && busanText.includes("Docs/ 기준"), `${route}: Busan agile documentation and verified commit count`);
-    check(["워터폴", "MVP", "개발 방식"].every(text => aekkimText.includes(text)), `${route}: Aekkim process change and retrospective included`);
-    check(slides[7].images.length > 0 && slides[9].images.length > 0 && [...slides[7].images, ...slides[9].images].every(image => image.src !== "/pm/previews/aekkim.webp"), `${route}: Aekkim uses existing still captures instead of the video poster`);
-    check(slides[7].images[0].src !== slides[9].images[0].src, `${route}: Aekkim overview and contribution use distinct matching captures`);
-    check([slides[4], slides[7]].every(slide => slide.images.length === 2 && new Set(slide.images.map(image => image.src)).size === 2), `${route}: Busan and Aekkim introductions each show two distinct captures`);
+    check(slides.length === expectedIds.length, `${route}: 13 DOM slides`);
+    check(JSON.stringify(slides.map(slide => slide.id)) === JSON.stringify(expectedIds), `${route}: exact approved slide order`);
+    check(!slides.some(slide => /Play Pick|웃지마게임/.test(slide.text)), `${route}: excluded projects absent from print deck`);
+    const iboshoText = normalize(slides.slice(1, 4).map(slide => slide.text).join(" "));
+    check(["80.3", "51.8", "137명 중 110명", "110명 중 57명", "Android 시제품"].every(text => iboshoText.includes(text)), `${route}: Ibosho survey evidence and prototype preserved`);
+    const josText = normalize(slides.slice(4, 7).map(slide => slide.text).join(" "));
+    check(["옵시디언", "공동 기억 저장소", "중복 실행", "백업"].every(text => josText.includes(text)), `${route}: J-OS approved orchestration and recovery content`);
+    const busanText = normalize(slides.slice(7, 10).map(slide => slide.text).join(" "));
+    check(busanText.includes("애자일") && busanText.includes("본인 문서 변경 커밋") && /29\s*건/.test(busanText) && busanText.includes("Docs/ 기준"), `${route}: Busan verified documentation metric`);
+    const aekkimText = normalize(slides.slice(10, 12).map(slide => slide.text).join(" "));
+    check(["확인 후 등록", "구독이 아닌 결제는 제외", "수동 확인"].every(text => aekkimText.includes(text)), `${route}: Aekkim candidate-state implementation preserved`);
+    check(["AWARDS", "FNDA 2차 프로젝트 우수상", "SSAFY 빅데이터 특화프로젝트 우수상", "1,628시간", "400시간", "dlwo4367@gmail.com"].every(text => slides[12].text.includes(text)), `${route}: summary education, awards and contact preserved`);
+    for (const [index, slide] of slides.entries()) {
+      check(slide.images.length === expectedImages[index].length && slide.images.every((image, position) => {
+        const expected = expectedImages[index][position];
+        return typeof expected === "string" ? image.src === expected : expected.test(image.src);
+      }), `${route}: page ${index + 1} approved image paths and order`);
+      check(slide.images.every(image => image.alt && image.caption), `${route}: page ${index + 1} image descriptions and captions retained`);
+      const project = index >= 1 && index <= 3 ? "01" : index <= 6 && index >= 4 ? "02" : index <= 9 && index >= 7 ? "03" : index <= 11 && index >= 10 ? "04" : null;
+      const footerLabel = project ? `Project ${project}` : index === 0 ? "Product manager portfolio" : "Experience";
+      check(normalize(slide.footer) === `${footerLabel}${String(index + 1).padStart(2, "0")}/13`, `${route}: page ${index + 1} footer label and numbering`);
+      for (const image of slide.images) {
+        const asset = await page.request.get(new URL(image.src, origin).href);
+        check(asset.ok() && (asset.headers()["content-type"] || "").startsWith("image/"), `${route}: page ${index + 1} asset HTTP/image response`);
+        image.sha256 = createHash("sha256").update(await asset.body()).digest("hex");
+      }
+    }
+    if (approvedSlides) {
+      const textField = approvedSlides.every(slide => typeof slide.textContent === "string") ? "textContent" : "text";
+      check(JSON.stringify(slides.map(slide => normalize(slide[textField]))) === JSON.stringify(approvedSlides.map(slide => normalize(slide[textField]))), `${route}: full normalized ${textField} matches approved 13-page snapshot`);
+      check(JSON.stringify(slides.map(slide => slide.images.map(({src}) => src))) === JSON.stringify(approvedSlides.map(slide => slide.images.map(({src}) => src))), `${route}: assets match approved snapshot`);
+      if (approvedSlides.every(slide => slide.images.every(image => image.sha256))) {
+        check(JSON.stringify(slides.map(slide => slide.images.map(image => image.sha256))) === JSON.stringify(approvedSlides.map(slide => slide.images.map(image => image.sha256))), `${route}: image bytes match approved snapshot`);
+      }
+    }
     for (const [index, slide] of slides.entries()) {
       check(!expected[index] || slide.text.includes(expected[index]), `${route}: project order on page ${index+1}`);
       check(Math.abs(slide.width - 320 / 25.4 * 96) < 1 && Math.abs(slide.height - 180 / 25.4 * 96) < 1, `${route}: page ${index+1} is 320 × 180 mm`);
@@ -97,8 +146,8 @@ try {
     check(await page.locator("[data-pm-print] button,[data-pm-print] video,[data-pm-print] nav").count() === 0, `${route}: no player or navigation controls in deck`);
     const visibleChrome = await page.locator('a[href="#pm-content"], header nav, [data-pm-print-toolbar]').evaluateAll(elements => elements.filter(element => element.getClientRects().length && getComputedStyle(element).visibility !== "hidden").map(element => element.textContent));
     check(visibleChrome.length === 0, `${route}: web navigation and skip link hidden in print`);
-    const text = slides.map(slide => normalize(slide.text));
-    if (reference) check(JSON.stringify(text) === JSON.stringify(reference), "both print routes have identical content and order");
+    const text = signature(slides);
+    if (reference) check(JSON.stringify(text) === JSON.stringify(reference), "both print routes have identical complete text, asset bytes, captions and footers");
     reference = text;
     await page.pdf({ path: path.join(output, filename), preferCSSPageSize: true, printBackground: true, displayHeaderFooter: false, scale: 1 });
     await page.emulateMedia({ media: "screen" });
@@ -137,6 +186,14 @@ try {
   await menu.press("Escape");
   check(!(await menu.locator("..").evaluate(element => element.open)), "mobile menu Escape closes menu");
   await mobile.close();
+  for (const suffix of ["", "?source=legacy&label=FNDA%20portfolio"]) {
+    const response = await fetch(new URL(`/PM/print-fnda/${suffix}`, origin), { redirect: "manual" });
+    check(response.status === 308, `legacy print route${suffix}: HTTP 308`);
+    const destination = new URL(response.headers.get("location"), origin);
+    check(destination.origin === new URL(origin).origin && destination.pathname === "/PM/print/", `legacy print route${suffix}: canonical destination`);
+    assert.deepEqual([...destination.searchParams], [...new URLSearchParams(suffix)], "preserves query parameters");
+    await response.body?.cancel();
+  }
   for (const [route, status] of [["/PM/Print/",404],["/PM/unknown/",404],["/pm/",200], ...["smile-game","aekkim","busan-eumgil","play-pick"].map(slug => [`/PM/${slug}/`,200])]) {
     const response = await fetch(new URL(route,origin));
     check(response.status === status, `${route}: HTTP ${status}`);

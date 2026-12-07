@@ -1,6 +1,6 @@
 import type { MouseEvent } from "react";
 
-export const pmPortfolioUrl = "https://ficstory.dev/PM/print-fnda/";
+export const pmPortfolioUrl = "https://ficstory.dev/PM/print/";
 
 /** Move within this document without creating a separate native hash history entry. */
 export function navigateToTILAnchor(event: MouseEvent<HTMLAnchorElement>, id: string) {

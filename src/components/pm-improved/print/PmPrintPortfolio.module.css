@@ -263,7 +263,6 @@
   --print-text: #343a40;
   --print-muted: #545c63;
   --print-line: #b6bcc5;
-  --print-blue-surface: #eaf0ff;
   --print-accent-light: #adc0ff;
   --font-cover: 700 42pt/1.24 var(--family-print);
   --font-title: 700 28pt/1.30 var(--family-print);
@@ -416,10 +415,10 @@
 .editorial .capabilityList { gap: 7mm; }
 .editorial .projectMeta { margin-top: 4mm !important; gap: 3mm 5mm; }
 .editorial .projectMeta > div:not(:last-child) dd { white-space: normal; }
-.editorial .problemBox { margin-top: 4mm; border-left: var(--rule-accent); padding: 3.5mm 5mm; background: var(--print-blue-surface); }
+.editorial .problemBox { margin-top: 4mm; border-left: var(--rule-accent); padding: 3.5mm 5mm; background: var(--print-surface); }
 .editorial .roleSplit div { border: 0; background: var(--print-surface); }
 .editorial .roleSplit div:first-child,
-.editorial .planningGrid blockquote { border-left: var(--rule-accent); background: var(--print-blue-surface); }
+.editorial .planningGrid blockquote { border-left: var(--rule-accent); background: var(--print-surface); }
 .editorial .planningGrid blockquote { padding: 3mm 5mm; }
 .editorial :is(.outputSteps,.numberedEvidence) {
   align-content: start;
@@ -438,7 +437,7 @@
 }
 .editorial .pipeline li { border: var(--rule); background: var(--print-bg); }
 .editorial .pipeline li::after { border-top: .3mm solid var(--print-accent); }
-.editorial .pipeline li:last-child { border-color: var(--print-accent); background: var(--print-blue-surface); }
+.editorial .pipeline li:last-child { border-color: var(--print-accent); background: var(--print-surface); }
 .editorial .criteriaNotes section { border-top: var(--rule); }
 .editorial .criteriaNotes section > span { color: var(--print-accent); }
 .editorial .documentStack p { padding: 0; border: 0; }

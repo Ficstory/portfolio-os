@@ -40,7 +40,7 @@ for filename, prefix in [
     writer.write(temporary)
     temporary.replace(pdf)
     reader = PdfReader(pdf)
-    assert len(reader.pages) == 14, f"{filename}: actual page count {len(reader.pages)} != 14"
+    assert len(reader.pages) == 13, f"{filename}: actual page count {len(reader.pages)} != 13"
     pages = []
     for index, page in enumerate(reader.pages, start=1):
         text = page.extract_text()
@@ -52,15 +52,26 @@ for filename, prefix in [
             assert unwanted not in text, f"{filename}: unwanted UI on page {index}: {unwanted}"
         pages.append({"page": index, "width_pt": float(page.mediabox.width), "height_pt": float(page.mediabox.height), "text": text})
     normalized = [re.sub(r"\s+", "", page["text"]) for page in pages]
-    assert all(token in "".join(normalized) for token in ["이재호", "168", "함세상", "J-OS", "dlwo4367@gmail.com"])
-    assert not any("PlayPick" in text for text in normalized)
-    assert all(f"{i:02d}/14" in text for i, text in enumerate(normalized, 1))
+    assert all(token in "".join(normalized) for token in ["이재호", "1,628시간", "400시간", "함세상", "이보쇼", "J-OS", "dlwo4367@gmail.com"])
+    assert not any("PlayPick" in text or "웃지마게임" in text for text in normalized)
+    expected_projects = [None, "이보쇼", "이보쇼", "이보쇼", "J-OS", "J-OS", "J-OS", "부산이음길", "부산이음길", "부산이음길", "애낌", "애낌", None]
+    for index, (text, project) in enumerate(zip(normalized, expected_projects), 1):
+        if project:
+            assert project in text, f"{filename}: wrong project on page {index}"
+        assert ("Project01" if 2 <= index <= 4 else "Project02" if 5 <= index <= 7 else "Project03" if 8 <= index <= 10 else "Project04" if 11 <= index <= 12 else "Productmanagerportfolio" if index == 1 else "Experience") in text, f"{filename}: missing footer label on page {index}"
+    assert "80.3%" in normalized[2] and "51.8%" in normalized[2]
+    assert "29건" in normalized[9] and "Docs/기준" in normalized[9]
+    assert all(token in normalized[12] for token in ["CAREER", "EDUCATION", "AWARDS", "TOOLS", "CONTACT", "신세계FNDA2차프로젝트우수상", "SSAFY빅데이터특화프로젝트우수상"])
+    expected_image_counts = [0, 2, 0, 1, 1, 0, 0, 2, 1, 1, 2, 1, 0]
+    for index, (page, count) in enumerate(zip(reader.pages, expected_image_counts), 1):
+        assert len(list(page.images)) == count, f"{filename}: page {index} image count differs from approved deck"
+    assert all(f"{i:02d}/13" in text for i, text in enumerate(normalized, 1))
     assert all(abs(float(page.mediabox.width) / float(page.mediabox.height) - 16/9) < 0.000001 for page in reader.pages)
     assert pdf.stat().st_size < 100_000_000
     texts.append(normalized)
     subprocess.run(["pdftoppm", "-r", "120", "-png", str(pdf), str(qa / prefix)], check=True)
     rendered = [qa / f"{prefix}-{i:02d}.png" for i in range(1, len(reader.pages) + 1)]
-    assert len(rendered) == 14, f"expected 14 rendered pages for {filename}"
+    assert len(rendered) == 13, f"expected 13 rendered pages for {filename}"
     hashes = []
     for image_path in rendered:
         with Image.open(image_path) as image:
@@ -68,7 +79,7 @@ for filename, prefix in [
     pixels.append(hashes)
     report["pdfs"].append({"file": str(pdf), "page_count": len(pages), "pages": pages, "rendered_pages": [str(item) for item in rendered]})
     if prefix == "main":
-        for start in range(0, 14, 4):
+        for start in range(0, 13, 4):
             subset = rendered[start:start + 4]
             sheet = Image.new("RGB", (1600, ((len(subset) + 1) // 2) * 482), "#dededb")
             draw = ImageDraw.Draw(sheet)
@@ -84,4 +95,4 @@ report["identical_renderings"] = pixels[0] == pixels[1]
 assert report["identical_text"], "main and preview PDF page text differs"
 assert report["identical_renderings"], "main and preview PDF page renderings differ"
 (qa / "pdf-report.json").write_text(json.dumps(report, ensure_ascii=False, indent=2), encoding="utf-8")
-print("PASS: two complete 14-page PDFs; 320 x 180 mm; searchable Korean text; identical text and rendered pixels; all 28 pages rendered.")
+print("PASS: two complete 13-page PDFs; 320 x 180 mm; searchable Korean text; identical text and rendered pixels; all 26 pages rendered.")
