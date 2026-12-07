@@ -256,6 +256,249 @@
 .contactBlock strong { display: block; margin-bottom: 5mm; font-size: 18pt; line-height: 1.35; }
 .contactBlock a { display: block; padding: 2.5mm 0; border-bottom: .3mm solid #515151; color: #d4d3ce; font-size: 12pt; word-break: break-all; }
 
+/* The 13-page FNDA edition shares the older deck's page geometry and
+   components. Its type, colour and rules follow one editorial scale. */
+.editorial {
+  --family-print: "Pm Print Sans", "Pm Pretendard", Pretendard, "Malgun Gothic", sans-serif;
+  --print-text: #343a40;
+  --print-muted: #545c63;
+  --print-line: #b6bcc5;
+  --print-blue-surface: #eaf0ff;
+  --print-accent-light: #adc0ff;
+  --font-cover: 700 42pt/1.24 var(--family-print);
+  --font-title: 700 28pt/1.30 var(--family-print);
+  --font-sub: 650 16pt/1.45 var(--family-print);
+  --font-body: 400 13.5pt/1.65 var(--family-print);
+  --font-body-strong: 600 13.5pt/1.65 var(--family-print);
+  --font-label: 600 11pt/1.45 var(--family-print);
+  --font-caption: 400 11pt/1.50 var(--family-print);
+  --font-metric: 700 32pt/1.08 var(--family-print);
+  --font-unit: 600 13.5pt/1.30 var(--family-print);
+  --tracking-cover: -.04em;
+  --tracking-title: -.035em;
+  --tracking-sub: -.02em;
+  --tracking-label: .035em;
+  --tracking-metric: -.025em;
+  --rule: .3mm solid var(--print-line);
+  --rule-accent: 1mm solid var(--print-accent);
+  --rule-on-dark: .3mm solid #596166;
+  --space-text: 2mm;
+  --space-row: 3mm;
+  font: var(--font-body);
+  letter-spacing: 0;
+  color: var(--print-text);
+}
+
+.editorial .pageHeader {
+  height: auto;
+  padding-bottom: 2mm;
+  border-bottom: var(--rule);
+}
+.editorial .pageHeader p {
+  color: var(--print-accent);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+}
+.editorial .pageFooter {
+  padding-top: 2.5mm;
+  border-top: var(--rule);
+  font: var(--font-caption);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+}
+.editorial .page > h2 {
+  max-width: 100%;
+  margin-top: 6mm;
+  color: var(--print-ink);
+  font: var(--font-title);
+  letter-spacing: var(--tracking-title);
+  text-wrap: balance;
+}
+.editorial .pageContent { margin-top: 6mm; }
+.editorial .cover > h2 {
+  margin-top: 12mm;
+  font: var(--font-cover);
+  letter-spacing: var(--tracking-cover);
+}
+.editorial .cover .pageContent { margin-top: 12mm; }
+.editorial .coverGrid { margin-top: 0; }
+.editorial .coverSummary > p,
+.editorial .coverRole,
+.editorial .capabilityList li,
+.editorial .introCopy > p:not(.lead,.teamResult),
+.editorial .problemBox p,
+.editorial .pipeline p,
+.editorial .outputSteps p,
+.editorial .numberedEvidence p,
+.editorial .criteriaNotes p,
+.editorial .mapDetails p,
+.editorial .roleSplit dd,
+.editorial .careerBlock > p,
+.editorial .careerBlock li,
+.editorial .educationBlock dd {
+  color: var(--print-text);
+  font: var(--font-body);
+  letter-spacing: 0;
+}
+.editorial .lead,
+.editorial .pipeline strong,
+.editorial .outputSteps strong,
+.editorial .numberedEvidence :is(strong,h3),
+.editorial .criteriaNotes section > span,
+.editorial .mapDetails h3,
+.editorial .planningGrid blockquote {
+  color: var(--print-ink);
+  font: var(--font-sub);
+  letter-spacing: var(--tracking-sub);
+}
+.editorial .lead { margin-bottom: var(--space-text) !important; }
+.editorial .coverStatement > p:first-child,
+.editorial .projectMeta dd,
+.editorial .documentStack p,
+.editorial .careerBlock h3,
+.editorial .educationBlock dt,
+.editorial .contactBlock strong,
+.editorial .supportingWork strong {
+  color: var(--print-ink);
+  font: var(--font-body-strong);
+  letter-spacing: 0;
+}
+.editorial .teamResult {
+  color: var(--print-accent) !important;
+  font: var(--font-body-strong);
+  margin-top: var(--space-row) !important;
+}
+.editorial :is(.capabilityList,.problemBox,.documentStack,.pipeline) > span,
+.editorial .capabilityList li > span,
+.editorial .pipeline li > span,
+.editorial .projectMeta dt,
+.editorial .roleSplit dt,
+.editorial .mapDetails section > span,
+.editorial .documentSync > div > span,
+.editorial .careerBlock > span,
+.editorial .educationBlock > span,
+.editorial .contactBlock > span,
+.editorial :is(.numberedEvidence,.outputSteps) li > span {
+  display: block;
+  margin: 0 0 var(--space-text);
+  color: var(--print-muted);
+  font: var(--font-label);
+  letter-spacing: var(--tracking-label);
+}
+.editorial .projectMeta > div:last-child dt,
+.editorial .roleSplit > div:first-child dt,
+.editorial :is(.problemBox,.documentStack,.careerBlock,.educationBlock) > span,
+.editorial :is(.capabilityList,.numberedEvidence,.outputSteps,.pipeline) li > span,
+.editorial .mapDetails section > span,
+.editorial .documentSync > div > span,
+.editorial .supportingWork strong { color: var(--print-accent); }
+.editorial .projectMeta dd,
+.editorial .roleSplit dd,
+.editorial .pipeline strong { margin-top: 0; }
+.editorial .criteriaNotes span { margin-bottom: var(--space-text); }
+.editorial :is(.numberedEvidence,.outputSteps) p,
+.editorial .mapDetails h3 + p,
+.editorial .pipeline p { margin-top: var(--space-text); }
+.editorial [data-pm-slide] figure figcaption {
+  padding: 2mm 0 0;
+  text-align: center;
+  text-wrap: balance;
+  color: var(--print-muted);
+  font: var(--font-caption);
+  letter-spacing: 0;
+}
+
+/* Horizontal rules mark a new group; the blue edge marks a key finding or individual contribution. */
+.editorial .capabilityList li { border-top: var(--rule); padding-top: var(--space-row); }
+.editorial .projectMeta { border-top: 0; padding-top: var(--space-row); }
+.editorial .projectMeta > div:last-child { padding-top: 2mm; border-top: var(--rule); }
+.editorial :is(.careerBlock,.educationBlock) { border-top: var(--rule); padding-top: 2mm; }
+.editorial .capabilityList { gap: 7mm; }
+.editorial .projectMeta { margin-top: 4mm !important; gap: 3mm 5mm; }
+.editorial .projectMeta > div:not(:last-child) dd { white-space: normal; }
+.editorial .problemBox { margin-top: 4mm; border-left: var(--rule-accent); padding: 3.5mm 5mm; background: var(--print-blue-surface); }
+.editorial .roleSplit div { border: 0; background: var(--print-surface); }
+.editorial .roleSplit div:first-child,
+.editorial .planningGrid blockquote { border-left: var(--rule-accent); background: var(--print-blue-surface); }
+.editorial .planningGrid blockquote { padding: 3mm 5mm; }
+.editorial :is(.outputSteps,.numberedEvidence) {
+  align-content: start;
+  gap: var(--space-row);
+}
+.editorial :is(.outputSteps,.numberedEvidence) > li {
+  grid-template-columns: 9mm 1fr;
+  align-content: start;
+  padding-top: 0;
+  border: 0;
+}
+.editorial :is(.outputSteps,.numberedEvidence) > li + li,
+.editorial .mapDetails > section + section {
+  padding-top: var(--space-row);
+  border-top: var(--rule);
+}
+.editorial .pipeline li { border: var(--rule); background: var(--print-bg); }
+.editorial .pipeline li::after { border-top: .3mm solid var(--print-accent); }
+.editorial .pipeline li:last-child { border-color: var(--print-accent); background: var(--print-blue-surface); }
+.editorial .criteriaNotes section { border-top: var(--rule); }
+.editorial .criteriaNotes section > span { color: var(--print-accent); }
+.editorial .documentStack p { padding: 0; border: 0; }
+.editorial .documentStack p + p,
+.editorial .contactBlock a + a {
+  margin-top: var(--space-row);
+  padding-top: var(--space-row);
+  border-top: var(--rule);
+}
+.editorial .mapDetails > section { border: 0; padding-bottom: 0; }
+.editorial .mapDetails { gap: var(--space-row); }
+.editorial .mapGrid { grid-template-columns: minmax(60mm, .49fr) 1.51fr; gap: 10mm; }
+.editorial .mapDetails .documentSync { grid-template-columns: minmax(0, 1fr) 58mm; align-items: start; }
+.editorial .mapDetails .documentMetric { border-left: var(--rule-accent); padding-left: 3mm; }
+.editorial .documentMetric strong {
+  display: block;
+  margin: 2mm 0;
+  color: var(--print-accent);
+  font: var(--font-metric);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-metric);
+}
+.editorial .documentMetric strong small {
+  font: var(--font-unit);
+  letter-spacing: 0;
+}
+.editorial .documentMetric > :is(span,small) {
+  margin-top: var(--space-text);
+  font: var(--font-caption);
+  color: var(--print-muted);
+  letter-spacing: 0;
+}
+.editorial .mapDetails .supportingWork { color: var(--print-text); font: var(--font-body); }
+.editorial .closingGrid {
+  grid-template-columns: 1.06fr 1fr 63mm;
+  grid-template-rows: auto auto;
+  grid-auto-flow: column;
+  gap: 4mm;
+}
+.editorial .toolsSection { border: 0; padding-top: 0; }
+.editorial .careerBlock > p,
+.editorial .careerBlock li { line-height: 1.5; }
+.editorial .careerBlock > p { margin-top: 1mm; }
+.editorial .careerBlock > p + p { margin-top: 0; }
+.editorial .careerBlock ul { margin-top: 2.5mm !important; gap: 1.5mm; }
+.editorial .careerBlock li::before { color: var(--print-muted); }
+.editorial .educationBlock dl { gap: 2mm; }
+.editorial .educationBlock dl:last-child { margin-bottom: 0 !important; }
+.editorial .tools > div { display: grid; grid-template-columns: max-content 1fr; gap: 2mm; align-items: baseline; }
+.editorial .contactBlock { grid-column: 3; grid-row: 1 / span 2; color: var(--print-bg); padding: 5mm 4mm; }
+.editorial .contactBlock strong { color: var(--print-bg); margin-bottom: 3mm; }
+.editorial .contactBlock strong span { white-space: nowrap; }
+.editorial .contactBlock > span { color: var(--print-accent-light); }
+.editorial .contactBlock a { padding: 0; border: 0; color: #e5e8ea; font: var(--font-body); }
+.editorial .contactBlock a + a { border-top: var(--rule-on-dark); }
+
+.editorial .rolePeriod { white-space: nowrap; }
+.editorial .interfaceGrid { grid-template-rows: max-content 1fr; align-items: start; }
+.editorial .interfaceGrid .roleSplit { align-self: start; }
+
 @media print {
   .root {
     display: block !important;
