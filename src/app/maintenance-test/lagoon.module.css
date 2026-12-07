@@ -1,0 +1,93 @@
+.page {
+  position: relative;
+  isolation: isolate;
+  display: grid;
+  align-items: end;
+  min-height: 100vh;
+  min-height: 100svh;
+  padding-top: clamp(18rem, 62svh, 54rem);
+  overflow: clip;
+  background: #70b7d8;
+  color: #123c44;
+  text-align: center;
+}
+
+.scene {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  overflow: hidden;
+  background: linear-gradient(to bottom, #519ada, #92cde9 36.7%, #55d8dc 36.8%, #299eac 57%, #f5ead3 91%);
+  user-select: none;
+}
+
+.backdrop {
+  object-fit: cover;
+  object-position: 50% 36.72%;
+  pointer-events: none;
+}
+
+.stillDigits {
+  position: absolute;
+  top: 36.72%;
+  left: 50%;
+  transform: translate(-50%, -50%) rotate(-3deg);
+  color: #fffdf4;
+  font: 600 clamp(6rem, min(19vw, 24vh), 15rem)/1 Arial, sans-serif;
+  letter-spacing: 0.02em;
+  text-shadow: 0 3px 3px #518f9b;
+  pointer-events: none;
+}
+
+.scene:has(canvas[data-ready="true"]) .stillDigits {
+  visibility: hidden;
+}
+
+.message {
+  position: relative;
+  padding: 1rem 1.125rem max(clamp(1.5rem, 5svh, 3.75rem), env(safe-area-inset-bottom));
+  background: linear-gradient(to bottom, transparent, rgb(253 249 233 / 76%) 48%, rgb(254 249 235 / 94%));
+  word-break: keep-all;
+  overflow-wrap: break-word;
+  pointer-events: none;
+}
+
+.message h1,
+.message p {
+  width: fit-content;
+  max-width: 100%;
+  margin-inline: auto;
+  pointer-events: auto;
+}
+
+.message h1 {
+  margin-block: 0;
+  font-size: clamp(1.375rem, 1rem + 1.4vw, 2.25rem);
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: -0.045em;
+  text-wrap: balance;
+  text-shadow: 0 1px 9px #fffae5;
+}
+
+.message h1 span {
+  color: #075866;
+}
+
+.message p {
+  margin-block: 0.65rem 0;
+  font-size: clamp(1rem, 0.9rem + 0.3vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.message .signature {
+  margin-block-start: 0.75rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
+@media (max-height: 32rem) {
+  .page { padding-top: 52svh; }
+  .message { padding-block: 0.5rem max(0.75rem, env(safe-area-inset-bottom)); }
+  .message p, .message .signature { margin-block-start: 0.3rem; }
+}
