@@ -35,7 +35,7 @@ export const education: readonly ResumeEntry[] = [
     title: "수료",
     organization: "신세계 퓨처앤드림아카데미 FNDA",
     period: "2026.09–2026.12",
-    detail: "총 400시간 · 고객 조사 및 유통 서비스 기획(2기 부산대 과정)",
+    detail: "총 400시간 · 시장조사, 고객조사, 리테일 현장 고객경험 개선 프로젝트(2기 부산대 과정)",
   },
 ];
 
