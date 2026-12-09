@@ -127,7 +127,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
     {
       id: "pm-print-cover",
       eyebrow: "Product manager portfolio · 2026",
-      title: <><span>고객의 문제를 발견하고,</span>{" "}<span className={styles.coverTitleAccent}>작동하는 서비스로 구체화합니다.</span></>,
+      title: <><span>고객의 문제를 발견하고,</span>{" "}<span className={styles.coverTitleAccent}>작동하는 서비스로 구체화합니다</span></>,
       className: styles.cover,
       content: (
         <div className={styles.coverGrid}>
@@ -173,7 +173,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
     {
       id: "pm-print-aekkim-interface",
       eyebrow: "애낌 · 요구사항과 화면 구현",
-      title: "구독 후보의 상태에 따라 다음 행동을 구분했습니다.",
+      title: "구독 후보의 상태에 따라 다음 행동을 구분했습니다",
       content: (
         <div className={styles.interfaceGrid}>
           <EvidenceImage phone src="/pm-improved/evidence/aekkim-candidate-list-demo.png" alt="여러 구독 후보, 구독 아님 버튼, 확인이 필요한 결제 1건과 확인완료 버튼" width={1080} height={2340} caption="후보·미해결 결제 확인 · 예시 데이터 앱 시연" />
@@ -212,7 +212,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
     {
       id: "pm-print-busan-planning",
       eyebrow: "부산이음길 · 핵심 기여 01",
-      title: "기관을 직접 섭외해 현장 의견을 MVP 범위로 연결했습니다.",
+      title: "기관을 직접 섭외해 현장 의견을 MVP 범위로 연결했습니다",
       content: (
         <div className={styles.planningGrid}>
           <EvidenceImage src={pmMedia.evidence.busanMeeting} alt="MVP 지도 기능을 설명하고 의견을 나누는 미팅 현장" width={1920} height={1080} caption="MVP 기능을 설명하고 의견을 나눈 미팅 현장" />
@@ -228,7 +228,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
     {
       id: "pm-print-busan-map",
       eyebrow: "부산이음길 · 핵심 기여 02",
-      title: "애자일 방식에 맞춰 지도 구현과 문서를 함께 갱신했습니다.",
+      title: "애자일 방식에 맞춰 지도 구현과 문서를 함께 갱신했습니다",
       content: (
         <div className={styles.mapGrid}>
           <EvidenceImage phone src={pmMedia.evidence.busanMap} alt="부산이음길 길안내 지도 화면" width={720} height={1560} caption="길안내 지도 화면 · 실제 구현 캡처" />
@@ -247,7 +247,7 @@ export function PmPrintPortfolio({ preview = false }: { preview?: boolean }) {
     {
       id: "pm-print-experience-contact",
       eyebrow: "Experience · Education · Awards · Contact",
-      title: "현장과 데이터를 읽는 경험을 서비스 기획과 구현으로 넓혔습니다.",
+      title: "현장과 데이터를 읽는 경험을 서비스 기획과 구현으로 넓혔습니다",
       className: styles.closing,
       content: (
         <div className={styles.closingGrid}>

@@ -19,7 +19,7 @@ export const fndaSlides: PrintSlide[] = [
     className: styles.slide,
     content: <div className={styles.appIntro}>
       <div>
-        <p className={base.lead}>정보를 찾은 다음,<br />내 상황에 맞게 고르는 대화.</p>
+        <p className={base.lead}>정보를 찾은 다음,<br />내 상황에 맞게 고르는 대화</p>
         <p className={styles.description}>상품 설명·추천·쇼핑메모를 연결하는 AI 쇼핑 에이전트입니다. 이마트 앱 내 기능으로 기획하고, 별도 Android 시제품을 제작했습니다.</p>
         <section className={base.problemBox}><span>CORE EXPERIENCE</span><p>바코드로 상품 확인 → 목적·조건 질문 → 설명·추천 → 쇼핑메모</p></section>
         <dl className={base.projectMeta}>
@@ -39,7 +39,7 @@ export const fndaSlides: PrintSlide[] = [
   {
     id: "pm-print-ibosho-research",
     eyebrow: "이보쇼 · 고객 문제와 서비스 기획",
-    title: "정보를 확인해도 구매 판단이 어려운 고객에 주목했습니다.",
+    title: "정보를 확인해도 구매 판단이 어려운 고객에 주목했습니다",
     className: styles.slide,
     content: <div className={styles.iboshoResearch}>
       <div className={styles.surveyStats}>
@@ -56,7 +56,7 @@ export const fndaSlides: PrintSlide[] = [
   {
     id: "pm-print-ibosho-implementation",
     eyebrow: "이보쇼 · 핵심 경험 구현",
-    title: "선택한 상품을 중심으로 대화와 추천이 이어지게 했습니다.",
+    title: "선택한 상품을 중심으로 대화와 추천이 이어지게 했습니다",
     className: styles.slide,
     content: <div className={styles.implementation}>
       <Shot src="/pm-fnda/ibosho-recommendations.png" alt="이보쇼 Android 시제품의 연관 상품 추천 카드" caption="선택한 상품에 대한 연관 추천" />
