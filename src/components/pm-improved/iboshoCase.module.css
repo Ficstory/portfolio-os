@@ -1,4 +1,7 @@
 .casePage {
+  --case-nav-width: 160px;
+  --case-column-gap: 48px;
+  --case-layout-align: center;
   --til-border: var(--pm-line);
   --til-bg: var(--pm-bg);
   --til-ink: var(--pm-text);
@@ -8,15 +11,18 @@
 
 .captures, .entrances {
   display: grid;
-  grid-template-columns: 0.9fr 1.1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 32px;
   margin-top: 32px;
 }
 
 .captures { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
 .captures figure, .entrances > * { min-width: 0; }
+.entrances > figure { display: flex; flex-direction: column; }
+.casePage .entrances > figure > figcaption { margin-top: auto; }
 .casePage figure figcaption { text-align: left; margin-top: 0; }
 .entrances h3 {
+  min-height: 2.9em;
   margin: 0 0 14px;
   color: var(--pm-text);
   font-size: 19px;
@@ -34,4 +40,5 @@
 
 @media (max-width: 640px) {
   .entrances, .captures { grid-template-columns: 1fr; gap: 28px; }
+  .entrances h3 { min-height: 0; }
 }

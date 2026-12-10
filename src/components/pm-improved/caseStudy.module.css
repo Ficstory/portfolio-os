@@ -28,7 +28,13 @@
 .hero .strengths ul { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:8px 22px; }
 .strengths li { font-size:14px; font-weight:580; }
 .strengths li::before { content:"/"; margin-right:8px; color:var(--pm-accent); }
-.bodyLayout { display:grid; grid-template-columns:220px minmax(0,760px); justify-content:space-between; gap:80px; padding:76px 0 105px; }
+.bodyLayout {
+  display: grid;
+  grid-template-columns: var(--case-nav-width, 220px) minmax(0, 760px);
+  justify-content: var(--case-layout-align, space-between);
+  gap: var(--case-column-gap, 80px);
+  padding: 76px 0 105px;
+}
 .nav { position:sticky; top:124px; align-self:start; display:grid; color:var(--pm-muted); font-size:13px; }
 .nav a { display:flex; align-items:center; min-height:44px; }
 .nav a:hover { color:var(--pm-accent); }

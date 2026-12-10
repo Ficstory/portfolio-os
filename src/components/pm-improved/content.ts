@@ -35,7 +35,7 @@ export const selectedProjects: PmProject[] = [
     title: ["매장에서 상품을 식별하고", "함께 살 상품을 추천하는 에이전틱 AI"],
     summary: "상품 상세에서 질문하면 선택한 상품과 사용 목적을 바탕으로 설명과 추천을 이어갑니다.",
     contribution: "팀장 · 고객 조사 · 서비스 기획 · Android 구현 · 최종 발표",
-    caption: "이보쇼 Android 시제품 · 상품 상세, 대화, 연관 상품 추천",
+    caption: "이보쇼 Android 시제품 실제 시연 · 앱 홈 진입, 소스 추천, 용량 비교와 상품 상세",
     problem: "검색과 후기를 살펴본 뒤에도 내 용도에 맞는 상품인지 판단하기 어려웠습니다.",
     role: "팀장 · 고객 설문 설계·분석 · 서비스 및 UI 기획 · Android 구현 · 최종 발표",
     actions: [
@@ -213,7 +213,9 @@ export const survey = {
 
 export const pmMedia = {
   previews: {
-    ibosho: { poster: "/pm-fnda/ibosho-app-entry.webp", video: "/pm-fnda/ibosho-app-entry.mp4" },
+    ibosho: { poster: "/pm-fnda/ibosho-home-open.webp", video: "/pm-fnda/ibosho-home-open.mp4" },
+    iboshoSearch: { poster: "/pm-fnda/ibosho-sauce-search.webp", video: "/pm-fnda/ibosho-sauce-search.mp4" },
+    iboshoDetail: { poster: "/pm-fnda/ibosho-sauce-detail.webp", video: "/pm-fnda/ibosho-sauce-detail.mp4" },
     iboshoBarcode: { poster: "/pm-fnda/ibosho-barcode-preview.webp", video: "/pm-fnda/ibosho-barcode-demo.mp4" },
     aekkim: { poster: "/pm/previews/aekkim.webp", video: "/pm/previews/aekkim.mp4" },
     busan: { poster: "/pm/previews/busan.webp", video: "/pm/previews/busan.mp4" },

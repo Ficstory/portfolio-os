@@ -1,4 +1,3 @@
-import Image from "next/image";
 import { ArrowRight, Check, FileCheck2, Settings2 } from "lucide-react";
 import { subscriptionFlow, survey } from "./content";
 import { PmVideoPreview } from "./PmVideoPreview";
@@ -113,15 +112,15 @@ export function BusanOnboardingVisual() {
 
 export function ProjectVisual({ slug }: { slug: string }) {
   if (slug === "ibosho") return (
-    <ol className={visual.iboshoScreens} aria-label="이보쇼에서 상품을 살펴보는 순서">
-      {[
-        ["ibosho-product", "상품 상세", "올리브유의 상품 정보와 가격을 확인하는 화면"],
-        ["ibosho-conversation", "상품에 대해 질문", "선택한 올리브유를 기준으로 질문을 이어가는 대화 화면"],
-        ["ibosho-recommendations", "함께 살 상품 확인", "대화 안에 연관 상품이 카드로 표시된 화면"],
-      ].map(([image, label, alt]) => (
-        <li key={image}>
-          <Image src={`/pm-fnda/${image}.png`} alt={alt} width={1440} height={3120} sizes="(max-width: 600px) 66vw, 220px" />
-          <span>{label}</span>
+    <ol className={visual.iboshoScreens} aria-label="이보쇼 실제 시연 · 홈, 상품 검색, 비교와 상세 확인">
+      {([
+        { file: "ibosho", label: "홈에서 이보쇼 시작", description: "이마트 앱 홈에서 이보쇼를 열면 장보기 질문을 시작할 수 있는 안내 화면이 나타납니다." },
+        { file: "iboshoSearch", label: "링귀니에 맞는 소스 찾기", description: "링귀니에 어울리는 소스를 묻자 나폴리탄 소스가 추천 카드로 나타납니다." },
+        { file: "iboshoDetail", label: "용량 비교 후 상세 확인", description: "소스 260g과 390g을 비교한 뒤 아라비아따 390g 상품의 상세 화면을 엽니다." },
+      ] as const).map(({ file, label, description }) => (
+        <li key={file}>
+          <PmVideoPreview file={file} name={label} description={description} width={524} height={1102} wide autoPlayWhenVisible />
+          <strong>{label}</strong>
         </li>
       ))}
     </ol>

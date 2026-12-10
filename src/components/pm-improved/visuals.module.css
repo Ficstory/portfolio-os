@@ -69,6 +69,7 @@
   .sizeChoices { display:grid; }
 }
 .iboshoScreens {
+  position: relative;
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 220px));
   justify-content: center;
@@ -76,16 +77,13 @@
   padding: clamp(20px, 4vw, 52px) !important;
   background: #eeede7;
 }
-.iboshoScreens img {
+.iboshoScreens li { min-width: 0; }
+.iboshoScreens li > div > div:first-child { border: 1px solid var(--pm-line); border-radius: 16px; }
+.iboshoScreens li > strong {
   display: block;
-  width: 100%;
-  height: auto;
-  border: 1px solid var(--pm-line);
-}
-.iboshoScreens span {
-  display: block;
-  margin-top: 12px;
+  margin-top: 10px;
   font-size: 14px;
+  font-weight: 650;
   text-align: center;
 }
 @media (max-width: 600px) {

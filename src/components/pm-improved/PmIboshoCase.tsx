@@ -45,8 +45,8 @@ export function PmIboshoCase({ project }: { project: PmProject }) {
           <div className={entry.entrances}>
             <figure>
               <h3>앱 홈에서 이보쇼 열기</h3>
-              <PmVideoPreview file="ibosho" name="이보쇼 앱 홈 진입" description="이마트 앱 홈에서 이보쇼를 열고 ‘이보쇼 넌 누구야?’라고 묻자, 상품 찾기와 비교를 도와준다는 답변이 나타납니다." width={750} height={810} loop={false} wide />
-              <figcaption>앱 홈에서 첫 질문까지</figcaption>
+              <PmVideoPreview file="ibosho" name="이보쇼 앱 홈 진입" description="이마트 앱 홈에서 이보쇼를 열면 장보기 질문을 시작할 수 있는 안내 화면이 나타납니다." width={524} height={1102} autoPlayWhenVisible />
+              <figcaption>이마트 앱 홈 → 이보쇼 안내 화면</figcaption>
             </figure>
             <figure id="barcode">
               <h3>이미 손에 든 상품은 바코드로 찾기</h3>
