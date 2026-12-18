@@ -1,5 +1,6 @@
 import { selectedProjects, type PmProject } from "./content";
-import { AekkimVisual, SubscriptionFlow } from "./PmVisuals";
+import { AekkimScreens } from "./AekkimScreens";
+import { SubscriptionFlow } from "./PmVisuals";
 import {
   CaseBody,
   CaseHero,
@@ -31,8 +32,8 @@ export function PmAekkimCase() {
   return <main id="pm-content" tabIndex={-1} className={base.container}>
     <CaseHero project={caseProject} />
     <figure className={detail.mediaEvidence}>
-      <AekkimVisual compact />
-      <figcaption>구독 관리 화면 데모 · 오프라인 · 예시 데이터 사용</figcaption>
+      <AekkimScreens />
+      <figcaption>{project.caption}</figcaption>
     </figure>
 
     <CaseBody labels={{

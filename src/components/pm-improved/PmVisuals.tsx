@@ -1,4 +1,5 @@
 import { ArrowRight, Check, FileCheck2, Settings2 } from "lucide-react";
+import { AekkimScreens } from "./AekkimScreens";
 import { subscriptionFlow, survey } from "./content";
 import { PmVideoPreview } from "./PmVideoPreview";
 import styles from "./pm.module.css";
@@ -8,16 +9,6 @@ export function SubscriptionFlow() {
   return <ol className={styles.flow} aria-label="구독 등록 흐름">
     {subscriptionFlow.map((step, index) => <li key={step.title}><div><strong>{step.title}</strong><span>{step.description}</span></div>{index < subscriptionFlow.length - 1 && <ArrowRight size={19} aria-hidden="true" />}</li>)}
   </ol>;
-}
-
-export function AekkimVisual({ compact = false }: { compact?: boolean }) {
-  return <div className={`${styles.aekkimVisual} ${compact ? styles.compactVisual : ""}`}>
-    <div className={styles.visualStatement}>
-      <span className={styles.visualLabel}>Android 구독 관리 앱</span>
-      <p>이용 중인 구독과<br />매달 나가는 비용을<br /><em>한눈에.</em></p>
-    </div>
-    <PmVideoPreview name="AEKKIM" file="aekkim" width={480} height={1040} description="구독 관리 화면 데모 · 오프라인 · 예시 데이터 사용" />
-  </div>;
 }
 
 export function BusanVisual() {
@@ -125,7 +116,7 @@ export function ProjectVisual({ slug }: { slug: string }) {
       ))}
     </ol>
   );
-  if (slug === "aekkim") return <AekkimVisual />;
+  if (slug === "aekkim") return <AekkimScreens />;
   if (slug === "busan-eumgil") return <BusanVisual />;
   if (slug === "play-pick") return <div className={styles.playPickVisual}>
     <div className={styles.playPickHeading}><div><span className={styles.visualLabel}>Play Pick</span><p>취향에 맞는 공연을<br /><em>탐색하는 추천 서비스.</em></p></div><span>서비스 화면 재현 데모 · 예시 데이터 사용</span></div>

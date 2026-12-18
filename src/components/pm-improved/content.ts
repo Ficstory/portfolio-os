@@ -90,7 +90,7 @@ export const selectedProjects: PmProject[] = [
     title: ["이용 중인 구독과", "매달 나가는 비용을 한눈에"],
     summary: "여러 구독 서비스의 비용과 결제일을 한곳에서 확인하고 관리하는 앱입니다.",
     contribution: "팀장 · 요구사항·화면명세 · 인증·구독·AI 분석 연동",
-    caption: "구독 관리 화면 데모 · 오프라인 · 예시 데이터 사용",
+    caption: "애낌 Android 앱 화면 · 화면에 표시된 절약 가능 금액은 추정치입니다.",
     problem:
       "결제 내역에서 찾은 구독 후보를 사용자가 확인하고 목록에 등록하는 흐름이 필요했습니다.",
     role: "팀장 · 요구사항 관리 · Android 개발",
