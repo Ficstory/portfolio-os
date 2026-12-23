@@ -35,7 +35,7 @@
 .contents a:is([aria-current], :hover)::before, .tabs button:hover::before { width: 42px; }
 
 .intro { padding-top: clamp(44px, 6vh, 90px); }
-.topline, .footer, .action, .titleBar {
+.topline, .footer, .titleBar {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -96,16 +96,6 @@
 .period { font-family: var(--mono); }
 .role { margin-top: 14px; }
 .award { margin-top: 6px; color: var(--blue); font-weight: 560; }
-.launch { margin-top: 30px; display: block; width: 100%; }
-.action {
-  min-height: 48px;
-  font-weight: 600;
-  font-size: 16px;
-}
-.action svg { transition: transform .16s; }
-.launch:hover .action svg { transform: translateX(4px); }
-.launch:hover .action { text-decoration: underline; text-underline-offset: .3em; }
-.launch:hover > div { outline: solid 2px var(--blue); border-radius: 5px; }
 .history { display: grid; grid-template-columns: 24% 1fr; padding: 36px 0; }
 .history + .history { border-top: 1px solid var(--rule); }
 .history h3 { color: var(--blue); font-weight: 620; font-size: 20px; }
@@ -196,7 +186,6 @@
   .brief, .history { display: block; }
   .brief h3 { margin-top: 10px; font-size: 26px; }
   .brief > div + div, .history dl { margin-top: 18px; }
-  .launch { margin-top: 22px; }
   .dialog { width: calc(100% - 18px); height: calc(100dvh - 20px); }
   .reader { padding: 0 18px 28px; }
   .reader section { padding: 32px 0; }
@@ -213,5 +202,5 @@
   .topline a svg:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) {
-  .contents a::before, .tabs button::before, .action svg { transition: none; }
+  .contents a::before, .tabs button::before { transition: none; }
 }

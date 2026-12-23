@@ -124,5 +124,8 @@ export const fieldMemories = {
   pizza: { name: "이재모피자", role: "주방 보조", periods: ["2015.06 – 2016.09"] },
   fish: { name: "횟집", role: "서빙", periods: ["2019.09 – 2021.03", "2016.09 – 2016.10"] },
   ball: { name: "스크린 야구장", role: "야간 관리", periods: ["2019.10 – 2021.03"] },
-  stage: { name: "노래방", role: "관리와 서빙", periods: ["2018.10 – 2019.07"] },
+  seven: { name: "세븐일레븐", role: "편의점 근무", periods: ["2014.01 – 2014.04"] },
+  gs25: { name: "GS25", role: "편의점 근무", periods: ["2015.02 – 2015.05"] },
+  hsk: { name: "HSK 시험 감독관", role: "월 1회", periods: ["2020년 – 2023년"] },
+  survey: { name: "사회여론조사", role: "분기 1회", periods: [] },
 };

@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowRight, X } from "lucide-react";
+import { X } from "lucide-react";
+import { Showcase } from "./Showcase";
 import styles from "./web.module.css";
 
 const sections = [
@@ -40,15 +41,16 @@ export function Contents() {
 
 type WindowProps = {
   name: string;
-  preview: ReactNode;
+  projectId: string;
   chapters: string[];
   children: ReactNode;
 };
 
-export function ProjectWindow({ name, preview, chapters, children }: WindowProps) {
+export function ProjectWindow({ name, projectId, chapters, children }: WindowProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const reader = useRef<HTMLDivElement>(null);
   const [chapter, setChapter] = useState(0);
+  const [isOpen, setOpen] = useState(false);
 
   function trackChapter() {
     const panel = reader.current;
@@ -60,6 +62,7 @@ export function ProjectWindow({ name, preview, chapters, children }: WindowProps
   }
 
   function open() {
+    setOpen(true);
     dialog.current?.showModal();
     reader.current?.scrollTo(0, 0);
     setChapter(0);
@@ -72,12 +75,9 @@ export function ProjectWindow({ name, preview, chapters, children }: WindowProps
   }
 
   return <>
-    <button type="button" className={styles.launch} onClick={open}
-      aria-label={`${name} 상세 보기`} aria-haspopup="dialog">
-      {preview}
-      <span className={styles.action}>상세 보기 <ArrowRight aria-hidden="true" /></span>
-    </button>
+    <Showcase id={projectId} name={name} open={open} suspended={isOpen} />
     <dialog ref={dialog} aria-label={name + " 상세"} className={styles.dialog}
+      onClose={() => setOpen(false)}
       onClick={(event) => { if (event.target === dialog.current) dialog.current.close(); }}>
       <div className={styles.window}>
         <div className={styles.titleBar}>

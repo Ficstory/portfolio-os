@@ -1,0 +1,76 @@
+.showcase {
+  margin-top: 24px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.4;
+}
+.controls, .playback, .foot, .foot :is(button, a), .controls button {
+  display: flex;
+  align-items: center;
+}
+.controls, .foot { min-height: 50px; gap: 20px; }
+.controls button, .foot :is(button, a) { min-height: 44px; font-weight: 600; }
+.controls button:is([aria-pressed=true], :hover) { color: var(--blue); }
+.controls button[aria-pressed=true] { box-shadow: inset 0 -2px; }
+.playback { margin-left: auto; color: var(--blue); font: 600 13px var(--mono); }
+.playback button { width: 42px; justify-content: center; }
+.playback button:hover { background: #0a46e90c; }
+.playback svg { width: 19px; height: 19px; }
+.playback button:last-child svg { fill: currentColor; height: 16px; width: 16px; }
+.content { position: relative; }
+.foot { justify-content: space-between; }
+.foot :is(button, a) { gap: 8px; white-space: nowrap; color: var(--blue); }
+.foot svg { width: 20px; height: 20px; }
+.foot a { position: relative; z-index: 1; white-space: normal; }
+.foot a svg { flex-shrink: 0; }
+.launch::after { content: ""; position: absolute; inset: 0; }
+.launch:hover { text-decoration: underline; text-underline-offset: 4px; }
+.content img, .device video { display: block; height: auto; width: 100%; }
+.slide, .report, .media > img { aspect-ratio: 16/9; overflow: hidden; }
+.slide, .report, .phones, .media > img {
+  border-radius: 4px;
+  outline: 1px solid #151c2c14;
+  outline-offset: -1px;
+}
+.phones {
+  background: #fff2bf;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  padding: 4.5% 7% 2.8%;
+  gap: 5%;
+}
+.phones[data-id=busan] { background: #e0ebfb; }
+.phones[data-id=aekkim] { background: #f0e7da; }
+.device { min-width: 0; text-align: center; }
+.device a { display: block; }
+.device video, .device img {
+  aspect-ratio: 648 / 1370;
+  object-fit: contain;
+  background: white;
+  border-radius: 7% / 3.3%;
+  box-shadow: 0 2px 3px #0f223815, 0 9px 21px #142f4f13;
+}
+.phones[data-id=busan] video { aspect-ratio: 720 / 1560; }
+.device span { display: block; margin-top: 8%; color: var(--ink); font-size: 14px; font-weight: 550; }
+.report img {
+  transform-origin: 34% 76%;
+  animation: cite 11s ease-in-out infinite paused;
+}
+.report[data-playing=true] img { animation-play-state: running; }
+@keyframes cite {
+  0%, 15%, 96%, 100% { transform: scale(1); }
+  36%, 74% { transform: scale(1.85); }
+}
+@media (max-width: 660px) {
+  .showcase { font-size: 14px; margin-top: 16px; }
+  .controls, .foot { gap: 12px; }
+  .phones { padding: 5% 3% 3%; gap: 3%; }
+  .device span { font-size: 12px; }
+  .playback button { width: 36px; }
+  .foot :is(button, a) { gap: 4px; }
+}
+@media (max-width: 370px) {
+  .showcase { font-size: 13px; }
+  .controls, .foot { gap: 8px; }
+  .playback button { width: 32px; }
+}

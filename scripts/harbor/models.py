@@ -1,6 +1,6 @@
 """Original miniature harbor models. Run using Blender 4.5's Python module.
 
-    python models.py campus civic ssafy fnda ship pizza
+    python models.py campus civic ssafy fnda ship pizza exam survey
     python models.py --proof campus
 
 The same orthographic projection is used by Harbor.tsx. Coordinates in the
@@ -500,8 +500,52 @@ def ssafy():
     sign(x,3.17,Z+1.57,3.2,'09 : 02',dark,gold,.76)
     text(x,3.04,Z+1.79,'B U S A N',.22,white)
 
+def market(x,y,seven):
+    # Distinct storefronts, stocked window shelves and rooftop snacks.
+    w,d=2.76,2.86
+    f=y-d/2
+    paint='147958' if seven else '1168a6'
+    accent='ef692b' if seven else '00b7c6'
+    slab(x,y,Z,w,d,2.29,'f9edca' if seven else 'e2eee8',.07)
+    for offset in (-.83,0,.83):
+        slab(x+offset,f-.04,Z+.11,.74,.13,1.5,glass[0] if offset==0 else '63969b')
+        if offset:
+            for j in range(3):
+                slab(x+offset,f-.12,Z+.23+j*.32,.67,.05,.05,white)
+                for k,col in enumerate([orange,milk,green,red]):
+                    slab(x+offset+(k-1.5)*.15,f-.12,Z+.28+j*.32,.105,.08,.18,col)
+        else:
+            slab(x+.21,f-.128,Z+.58,.044,.06,.39,gold)
+            slab(x,f-.128,Z+1.14,.39,.055,.18,white)
+    for i in (-1,0,1):
+        slab(x+w/2,y+i*.8,Z+.23,.08,.7,1.21,glass[1])
+    slab(x,y,Z+2.28,w+.1,d+.1,.15,paint)
+    slab(x,y,Z+2.43,w-.16,d-.16,.06,white)
+    slab(x,f-.16,Z+1.56,w+.08,.45,.77,white,.055)
+    for j,c in enumerate([paint,accent,red if seven else paint]):
+        slab(x,f-.403,Z+1.57+j*.327,w+.065,.045,.098,c,.012)
+        slab(x+w/2+.024,y,Z+1.57+j*.327,.048,d,.098,c)
+    slab(x,f-.426,Z+1.593,2.33,.059,.717,white,.035)
+    z=Z+2.49
+    if seven:
+        text(x,f-.469,Z+1.952,'7-ELEVEN',.435,paint)
+        rings=[[(x+u,y+v,z+h) for u,v in [(-b,-.42),(b,-.42),(b,.42),(-b,.42)]]
+               for b,h in ((.85,0),(.84,.18),(.15,1.36))]
+        loft(rings,'253f3a',.12)
+        slab(x,y-.434,z+.31,.67,.054,.53,milk,.05)
+        bean(x,y-.481,z+.58,.162,.041,.157,red)
+    else:
+        text(x-.317,f-.466,Z+1.965,'GS',.684,paint)
+        text(x+.454,f-.466,Z+1.965,'25',.684,'008991')
+        tube(x,y,z,.425,1.09,'fff9ee',.583,32,.055)
+        tube(x,y,z+.34,.502,.496,accent,.563,32)
+        tube(x,y,z+1.08,.643,.144,navy,n=32,bev=.04)
+        rod((x+.11,y,z+1.19),(x+.33,y,z+1.74),.066,red)
+        bean(x,y-.536,z+.58,.15,.05,.16,milk)
+
 def fnda():
     island('fnda')
+    previous=set(scene.objects)
     x,y=-1.91,1.25
     z=offices(x,y,6.57,3.83,3,'f6dfac','fff8ec',8)
     for i in range(11):slab(1.4,-.32+.312*i,Z,.25,.091,3.45,'efaa33')
@@ -525,28 +569,49 @@ def fnda():
         rod((x-.72,y+j*.08,z+2.39),(x+.72,y+j*.08,z+2.39),.089,dark)
     for dx,c in [(-1.18,red),(-.49,green),(.34,gold),(1.1,'5a9a48')]:
         bean(x+dx,y-.13,z+1.57,.452,.415,.418,c)
-    # Karaoke stage with velvet curtains, illuminated bulbs and microphone
-    x,y=4.29,.91
-    purple='644183'
-    slab(x,y,Z,3.94,3.63,.37,purple,.13)
-    slab(x,y+.32,Z+.37,3.8,2.85,.16,'edad6b')
-    slab(x,y+1.62,Z+.53,3.89,.19,2.79,'342757')
-    slab(x,y+.34,Z+3.32,4.14,3.27,.21,purple)
+    academy=set(scene.objects)-previous
+    group=obj('Academy',None)
+    for part in academy: part.parent=group
+    group.scale.x=.84
+    group.location.x=-1.015
+    market(1.942,1.03,True)
+    market(4.946,.809,False)
+
+def pier():
+    slab(0,0,0,4.57,3.93,.46,coast,.205)
+    slab(0,0,.445,4.54,3.91,.16,stone,.072)
     for i in (-1,1):
-        slab(x+i*1.79,y+.31,Z+.46,.27,2.8,2.86,purple)
-        for k in range(3):tube(x+i*(1.37+k*.2),y-.92,Z+.46,.168,2.84,'c73055')
-        slab(x+i*1.32,y-1.36,Z+.37,.56,.46,.92,dark)
-        for j in (.62,1):rod((x+i*1.32,y-1.64,Z+j),(x+i*1.32,y-1.57,Z+j),.164,metal)
-    sign(x,y-1.42,Z+2.83,4.05,'노래방',purple,'ffdb70',.77)
-    for i in range(11):bean(x+(i-5)*.352,y-1.57,Z+2.89,.061,.055,.067,gold)
-    tube(x,y-.31,Z+.54,.19,.07,dark)
-    tube(x,y-.31,Z+.54,.039,1.32,metal)
-    rod((x-.19,y-.31,Z+1.72),(x+.24,y-.31,Z+1.99),.076,dark)
-    bean(x+.25,y-.31,Z+2,.127,.127,.127,stone)
-    for i,k in [(-.68,0),(.67,.28)]:
-        bean(x+i,y+.45,Z+3.74+k,.32,.27,.224,'e13f72')
-        rod((x+i+.27,y+.48,Z+3.75+k),(x+i+.27,y+.48,Z+4.92+k),.08,'e13f72')
-    rod((x-.41,y+.48,Z+4.92),(x+.94,y+.48,Z+5.2),.125,'e13f72')
+        for j in (-1,1):
+            tube(2*i,1.685*j,.52,.115,.44,wood)
+            tube(2*i,1.685*j,.93,.128,.05,milk)
+    tree(-1.79,.6,.68)
+    lamp(1.68,-1.27)
+    human(-.6,-1.37,navy,.89)
+
+def exam():
+    pier()
+    slab(0,.38,Z,2.82,2.47,.88,'b15a38',.09)
+    sign(0,-.875,Z,2.92,'HSK','31526c',white,.88)
+    slab(0,.38,Z+.9,3.02,2.63,.13,'a68661',.055)
+    slab(0,.38,Z+1.03,2.7,2.42,.083,white,.035)
+    slab(0,1.584,Z+1.102,1.05,.4,.143,metal,.062)
+    for row in range(4):
+        for col in range(4):
+            x,y=-.942+col*.432,.96-row*.459
+            tube(x,y,Z+1.109,.142,.025,'335369',n=18)
+            if col!=[1,3,0,2][row]:tube(x,y,Z+1.129,.093,.012,white,n=18)
+    rod((.86,-.6,Z+1.265),(1.08,1.05,Z+1.265),.125,gold,8)
+    rod((1.08,1.05,Z+1.265),(1.109,1.24,Z+1.265),.138,red)
+    rod((.86,-.6,Z+1.265),(.825,-.821,Z+1.265),.079,wood)
+
+def survey():
+    pier()
+    slab(0,.45,Z,3.12,2.14,.91,'157e80',.1)
+    sign(0,-.62,Z,3.05,'여론조사','186666',white,.61)
+    slab(0,.45,Z+.94,3.29,2.3,.18,milk,.065)
+    for i,(h,c) in enumerate([(.78,orange),(1.42,'14979d'),(1.02,'5486af'),(1.93,gold)]):
+        slab(-1.08+i*.712,.45,Z+1.114,.541,.81,h,c,.065)
+    human(.42,-1.24,red,.84)
 
 def ship():
     # A little training ship: flared bow, deck rails, promenade, bridge wings,
@@ -679,5 +744,5 @@ def render(name):
     bpy.ops.render.render(write_still=True)
 
 if __name__=='__main__':
-    for asset in ('campus','civic','ssafy','fnda','ship','pizza'):
+    for asset in ('campus','civic','ssafy','fnda','ship','pizza','exam','survey'):
         if asset in sys.argv: render(asset)

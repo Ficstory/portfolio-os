@@ -10,10 +10,10 @@ Blender 4.5의 Python 모듈과 한글 글꼴이 있는 환경에서 저장소 �
 
 ```sh
 python scripts/harbor/models.py --proof campus
-python scripts/harbor/models.py campus civic ssafy fnda ship pizza
+python scripts/harbor/models.py campus civic ssafy fnda ship pizza exam survey
 ```
 
-첫 명령은 미리보기를 `tmp/harbor`에 기록하고 두 번째는 `public/harbor` 아래 모형 6개를 다시 렌더링한다. `--cpu`로 GPU 사용을 끌 수 있다. 정사영 이미지의 위치와 클릭 영역은 `src/components/harbor/Harbor.tsx`에서 설정한다. 프로젝트 설명과 시연 자료는 기존 `src/app/pf`, `public/pf`, `public/pm*`을 참조한다.
+첫 명령은 미리보기를 `tmp/harbor`에 기록하고 두 번째는 `public/harbor` 아래 모형 8개를 다시 렌더링한다. `--cpu`로 GPU 사용을 끌 수 있다. 정사영 이미지의 위치와 클릭 영역은 `src/components/harbor/Harbor.tsx`에서 설정한다. 프로젝트 설명과 시연 자료는 기존 `src/app/pf`, `public/pf`, `public/pm*`을 참조한다.
 
 ## 방송 자료
 

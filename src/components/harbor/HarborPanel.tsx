@@ -307,13 +307,13 @@ function HarborContent({ id, jumpTo, onChoose }: Pick<HarborPanelProps, "id" | "
     </>;
   }
 
-  if (id === "pizza" || id === "fish" || id === "ball" || id === "stage") {
-    const { name, role, periods } = fieldMemories[id];
+  if (Object.hasOwn(fieldMemories, id)) {
+    const { name, role, periods } = fieldMemories[id as keyof typeof fieldMemories];
     return <header className={styles.intro}>
       <p className={styles.eyebrow}>아르바이트</p>
       <h2 id="harbor-panel-title">{name}</h2>
       <p className={styles.lead}>{role}</p>
-      <p className={styles.meta}>{periods.join(" · ")}</p>
+      {periods.length > 0 && <p className={styles.meta}>{periods.join(" · ")}</p>}
     </header>;
   }
 

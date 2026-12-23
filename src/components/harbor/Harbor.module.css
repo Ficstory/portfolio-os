@@ -80,6 +80,13 @@
 .world[data-overview=true] .pin button {font-size:13px;gap:6px;padding:5px 10px 5px 5px}
 .world[data-overview=true] .pin small {display:none}
 .world[data-overview=true] .number {padding:5px;font-size:11px}
+/* Keep neighboring pins a tap apart as the map scale (1em) shrinks. */
+.memory[data-site=seven] {translate:min(0px,1.315em - 19px) max(0px,39px - 1.52em)}
+.memory[data-site=gs25] {translate:max(0px,19px - 1.315em) max(0px,39px - 2.27em)}
+.world[data-overview=true] .memory[data-site=survey] {translate:min(0px,5.62em - 68px) 0}
+.world[data-overview=true] .memory[data-site=hsk] {translate:min(0px,10em - 86px) 0}
+.world[data-overview=true] .memory[data-site=fish] {translate:0 max(0px,39px - 3.26em)}
+.world[data-overview=true] .memory[data-site=ball] {translate:0 max(0px,38px - 4.05em)}
 .brand,.nav,.tools,.journey,.help>button,.help section,.dropdown {
   position:fixed;background:var(--paper);border-radius:17px;box-shadow:var(--shadow);display:flex;align-items:center;padding:5px;z-index:40;
 }

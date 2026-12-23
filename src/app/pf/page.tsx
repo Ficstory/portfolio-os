@@ -5,6 +5,7 @@ import { activities, awards, career, education, profile, projects, type Project 
 import { ExhibitView, plates } from "./Exhibit";
 import { PixelWord, Signature } from "./Lettering";
 import { Contents, ProjectWindow } from "./Interactions";
+import { Showcase } from "./Showcase";
 import styles from "./web.module.css";
 
 function Heading({ text, label }: { text: string; label: string }) {
@@ -12,7 +13,7 @@ function Heading({ text, label }: { text: string; label: string }) {
 }
 
 function Case({ project, number }: { project: Project; number: string }) {
-  const { name, id, area, period, summary, role, award, stories, preview } = project;
+  const { name, id, area, period, summary, role, award, stories } = project;
   const chapters = stories.length === 1 ? ["개요", "과정과 결과"] :
     ["개요", ...(id === "career" ? ["조사·분석", "교육·협의"] : ["문제와 판단", "구현과 검증"])];
   return <article className={styles.project} id={id}>
@@ -28,7 +29,7 @@ function Case({ project, number }: { project: Project; number: string }) {
         {award && <p className={styles.award}>{award} · 팀 수상</p>}
       </div>
     </div>
-    <ProjectWindow name={name} chapters={chapters} preview={<ExhibitView id={preview} mode="preview" />}>
+    <ProjectWindow name={name} chapters={chapters} projectId={id}>
       <section tabIndex={-1}>
         <p className={styles.area}>{area}</p>
         <h3>{name}</h3>
@@ -38,6 +39,7 @@ function Case({ project, number }: { project: Project; number: string }) {
           {award && <div><dt>수상</dt><dd>{award} · 팀 수상</dd></div>}
         </dl>
         <p>{summary}</p>
+        {id !== "jos" && <Showcase id={id} name={name} />}
       </section>
       {stories.map(({ title, paragraphs, result, exhibit }) =>
         <section key={exhibit} tabIndex={-1}>

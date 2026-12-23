@@ -5,10 +5,11 @@ import Image from "next/image";
 import Link from "next/link";
 import {
   Anchor, ArrowUpRight, ChevronDown, CircleHelp, Crosshair, FileText, Fish, LandPlot,
-  Map as MapIcon, MicVocal, Minus, Pause, Pizza, Play, Plus, Ship, X,
+  Map as MapIcon, Minus, Pause, Pizza, Play, Plus, Ship, X, ClipboardCheck, ChartColumn, Store, ShoppingBag,
 } from "lucide-react";
 import { projects } from "@/app/pf/content";
 import HarborPanel from "./HarborPanel";
+import { fieldMemories } from "./harborStories";
 import Sea, { SailingBoat } from "./Sea";
 import styles from "./Harbor.module.css";
 
@@ -25,10 +26,13 @@ const stops = [
   { id: "fnda", x: 24, y: 13.5, art: "fnda", title: "신세계 퓨처앤드림", short: "신세계 FNDA", info: "이보쇼 · 고래잇 세이프 카트", labelX: -.79, labelY: -5.65 },
 ] as const;
 const memories = [
-  { id: "pizza", title: "이재모피자", x: 12.95, y: 4.21, offset: 4.38, icon: Pizza },
-  { id: "fish", title: "횟집", x: 27.42, y: -2.94, offset: 3.54, icon: Fish },
-  { id: "ball", title: "스크린 야구장", x: 7.1, y: 16.91, offset: 2.8, icon: LandPlot },
-  { id: "stage", title: "노래방", x: 28.12, y: 14.38, offset: 4.42, icon: MicVocal },
+  { id: "hsk", title: fieldMemories.hsk.name, x: 13.18, y: 10.81, offset: 2.82, icon: ClipboardCheck },
+  { id: "survey", title: fieldMemories.survey.name, x: -4.45, y: 11.85, offset: 3.22, icon: ChartColumn },
+  { id: "ball", title: fieldMemories.ball.name, x: 7.1, y: 16.91, offset: 2.8, icon: LandPlot },
+  { id: "fish", title: fieldMemories.fish.name, x: 27.42, y: -2.94, offset: 3.54, icon: Fish },
+  { id: "pizza", title: fieldMemories.pizza.name, x: 12.95, y: 4.21, offset: 4.38, icon: Pizza },
+  { id: "gs25", title: fieldMemories.gs25.name, x: 28.69, y: 14.55, offset: 4.43, icon: ShoppingBag },
+  { id: "seven", title: fieldMemories.seven.name, x: 26.06, y: 13.55, offset: 4.18, icon: Store },
   { id: "ship", title: "한바다호", x: -1.28, y: 4.66, offset: 1.25, icon: Ship },
 ] as const;
 const destinations: Record<string, string> = { ibosho: "fnda", cart: "fnda", busan: "ssafy", aekkim: "ssafy", jos: "jos" };
@@ -242,13 +246,15 @@ export default function Harbor() {
         <svg className={styles.routes} viewBox="0 0 54 38" aria-hidden="true">
           <path d="M17 7 Q21 1 28 6 M36 12 Q38 20 32 20 T19 24 M20 28 Q24 33 30 27" />
         </svg>
-        {[[0,0],[23.5,-4],[3.7,16.3],[24,13.5],[12.95,4.21]].map(([x,y])=>
-          <div key={x} className={styles.reef} style={{ ...position(x,y),width:x===12.95?"11em":"23em" }} />)}
+        {[[0,0],[23.5,-4],[3.7,16.3],[24,13.5],[12.95,4.21,11],[13.18,10.81,8],[-4.45,11.85,8]].map(([x,y,w])=>
+          <div key={x} className={styles.reef} style={{ ...position(x,y),width:(w??23)+"em" }} />)}
         {stops.map(s=><Artwork key={s.id} file={s.art} x={s.x} y={s.y} />)}
         <Artwork file="pizza" x={12.95} y={4.21} />
+        <Artwork file="exam" x={13.18} y={10.81} />
+        <Artwork file="survey" x={-4.45} y={11.85} />
         <Artwork file="ship" x={-6.19} y={2.08} size={4.36} ship />
         <Artwork file="ship" x={-1.28} y={4.66} size={6.32} ship />
-        {[[-10,-2,1.49],[8,-5.7,.99],[9.26,-6.61,.65],[-7.4,8.07,1.82],[17,1.08,1.28],[13.97,15,1.57],[25,4.96,1.18],[-4,11.1,.87]].map(([x,y,size])=>
+        {[[-10,-2,1.49],[8,-5.7,.99],[9.26,-6.61,.65],[-7.4,8.07,1.82],[17,1.08,1.28],[13.97,15,1.57],[25,4.96,1.18]].map(([x,y,size])=>
           <div key={x} className={styles.boat} style={{ ...position(x,y), width:size+"em" }}><SailingBoat /></div>)}
         {[[6,6.32],[-9.2,1.33],[-8.83,1.61],[7.53,-2.88],[14,-4.1],[12.44,8],[21,4.74],[31,6.1],[11.42,19.75]].map(([x,y])=>
           <span className={styles.buoy} key={x} style={position(x,y)} />)}
@@ -263,8 +269,8 @@ export default function Harbor() {
         </div>)}
         {memories.map(({id:key,title,x,y,offset,icon:Icon})=><div className={styles.place} key={key} style={position(x,y)}>
           <button type="button" tabIndex={-1} aria-hidden="true" aria-label={title} className={styles.area} data-kind={key}
-            style={{left:"-2.03em",top:"-2.69em",width:"4.2em",height:"3.68em"}} onClick={()=>choose(key)} />
-          <div className={styles.memory} style={position(key==="ship"?2.27:0,-offset)}>
+            style={key==="seven"||key==="gs25" ? {left:"-1.73em",top:"-3.04em",width:"2.65em",height:"3.67em"} : {left:"-2.03em",top:"-2.69em",width:"4.2em",height:"3.68em"}} onClick={()=>choose(key)} />
+          <div className={styles.memory} data-site={key} style={position(key==="ship"?2.27:0,-offset)}>
             <button type="button" aria-label={title+" 살펴보기"} data-picked={id===key} onClick={()=>choose(key)} tabIndex={-1}>
               <Icon size={16} aria-hidden="true" /><span>{title}</span>
             </button>
