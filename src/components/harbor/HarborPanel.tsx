@@ -8,6 +8,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { career, education, profile, type Story } from "@/app/pf/content";
+import { JosRecording } from "@/app/pf/JosRecording";
 import HarborPress from "./HarborPress";
 import { academy, automation, council, fieldMemories, stations, type AcademyCase } from "./harborStories";
 import styles from "./HarborPanel.module.css";
@@ -250,7 +251,7 @@ function CivicContent({ jumpTo }: { jumpTo: (id: string) => void }) {
 }
 
 function AutomationContent() {
-  const { project, picture, records } = automation;
+  const { project, records } = automation;
   const [sources, restart] = project.stories;
   return <>
     <header className={styles.intro}>
@@ -261,10 +262,7 @@ function AutomationContent() {
     </header>
     <section className={styles.case}>
       <h3>{sources.title}</h3>
-      <figure className={styles.automationProof}>
-        <ProofImage picture={picture} />
-        <figcaption>J-OS 실제 서비스 화면 · 시연용 원문과 응답</figcaption>
-      </figure>
+      <JosRecording />
       <div className={styles.storyText}>
         {sources.paragraphs.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         <p className={styles.result}>{sources.result}</p>
@@ -287,7 +285,7 @@ function AutomationContent() {
   </>;
 }
 
-function HarborContent({ id, jumpTo, onChoose }: Pick<HarborPanelProps, "id" | "onChoose"> & { jumpTo: (id: string) => void }) {
+function HarborContent({ id, jumpTo }: Pick<HarborPanelProps, "id"> & { jumpTo: (id: string) => void }) {
   if (id === "civic") return <CivicContent jumpTo={jumpTo} />;
   if (id === "ssafy" || id === "fnda") return <AcademyContent id={id} jumpTo={jumpTo} />;
   if (id === "jos") return <AutomationContent />;
@@ -308,21 +306,22 @@ function HarborContent({ id, jumpTo, onChoose }: Pick<HarborPanelProps, "id" | "
   }
 
   if (Object.hasOwn(fieldMemories, id)) {
-    const { name, role, periods } = fieldMemories[id as keyof typeof fieldMemories];
-    return <header className={styles.intro}>
-      <p className={styles.eyebrow}>아르바이트</p>
-      <h2 id="harbor-panel-title">{name}</h2>
-      <p className={styles.lead}>{role}</p>
-      {periods.length > 0 && <p className={styles.meta}>{periods.join(" · ")}</p>}
-    </header>;
+    const memory = fieldMemories[id as keyof typeof fieldMemories];
+    const { name, role, periods, lesson, reflection } = memory;
+    return <>
+      <header className={styles.intro}>
+        <p className={styles.eyebrow}>아르바이트</p>
+        <h2 id="harbor-panel-title">{name}</h2>
+        <p className={styles.lead}>{role}</p>
+        <p className={styles.meta}>{periods.join(" · ")}</p>
+      </header>
+      <section className={styles.activity}>
+        <p className={styles.eyebrow}>{"confirmed" in memory && memory.confirmed ? "일하며 배운 점" : "회고 초안"}</p>
+        <h3>{lesson}</h3>
+        {reflection.split("\n").map(paragraph => <p key={paragraph}>{paragraph}</p>)}
+      </section>
+    </>;
   }
-
-  if (id === "ship") return <header className={styles.intro}>
-    <p className={styles.eyebrow}>항구 길잡이</p>
-    <h2 id="harbor-panel-title">한바다호</h2>
-    <p className={styles.lead}>국립한국해양대학교의 실습선 한바다호에서 착안했습니다. 지도에서 건물이나 장소를 고르면 그곳과 연결된 경험을 볼 수 있습니다.</p>
-    <button className={styles.caseLink} type="button" onClick={() => onChoose("school")}>한국해양대학교 살펴보기 <ArrowUpRight aria-hidden="true" size={15} /></button>
-  </header>;
 
   return <header className={`${styles.intro} ${styles.about}`}>
     <div className={styles.portrait}><Image src={profile.photo} alt="이재호" fill sizes="122px" /></div>
@@ -402,7 +401,7 @@ export default function HarborPanel({ id, focusProject, onChoose, onClose }: Har
       </div>
     </div>
     <div ref={scrollRef} className={styles.scroll}>
-      <HarborContent key={id} id={id} onChoose={onChoose} jumpTo={jumpTo} />
+      <HarborContent key={id} id={id} jumpTo={jumpTo} />
     </div>
   </aside>;
 }

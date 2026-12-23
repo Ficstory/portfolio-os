@@ -5,7 +5,8 @@ import { activities, awards, career, education, profile, projects, type Project 
 import { ExhibitView, plates } from "./Exhibit";
 import { PixelWord, Signature } from "./Lettering";
 import { Contents, ProjectWindow } from "./Interactions";
-import { Showcase } from "./Showcase";
+import { Presentation, Showcase } from "./Showcase";
+import { JosRecording } from "./JosRecording";
 import styles from "./web.module.css";
 
 function Heading({ text, label }: { text: string; label: string }) {
@@ -41,15 +42,16 @@ function Case({ project, number }: { project: Project; number: string }) {
         <p>{summary}</p>
         {id !== "jos" && <Showcase id={id} name={name} />}
       </section>
-      {stories.map(({ title, paragraphs, result, exhibit }) =>
+      {stories.map(({ title, paragraphs, result, exhibit }, index) =>
         <section key={exhibit} tabIndex={-1}>
           <h4>{title}</h4>
           {paragraphs.map((copy) => <p key={copy}>{copy}</p>)}
-          <figure>
+          {exhibit === "jos" ? <JosRecording /> : exhibit !== "cart" && <figure>
             <ExhibitView id={exhibit} mode="detail" />
             <figcaption>{plates[exhibit].caption}{plates[exhibit].images && <span>사진을 누르면 원본이 새 탭에서 열립니다.</span>}</figcaption>
-          </figure>
+          </figure>}
           <p className={styles.finding}>{result}</p>
+          {index === stories.length - 1 && <Presentation id={id} name={name} />}
         </section>
       )}
     </ProjectWindow>

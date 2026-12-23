@@ -2,6 +2,7 @@
 
     python models.py campus civic ssafy fnda ship pizza exam survey
     python models.py --proof campus
+    python models.py ship --headings
 
 The same orthographic projection is used by Harbor.tsx. Coordinates in the
 ground plane are in miniature world units. Screen Y increases downwards.
@@ -741,6 +742,27 @@ def render(name):
     scene.render.image_settings.quality=94
     scene.render.filepath=str(out / (name+'.webp'))
     globals()[name]()
+    if ship_view and '--headings' in sys.argv:
+        # Keep the light fixed relative to the viewer and turn the ship in 3D.
+        from mathutils import Matrix
+        frames = ROOT / 'tmp/harbor'
+        frames.mkdir(exist_ok=True, parents=True)
+        scene.render.resolution_x, scene.render.resolution_y = 480, 384
+        scene.cycles.samples = 6
+        scene.render.image_settings.file_format = 'PNG'
+        key = light.rotation_euler.to_matrix()
+        for i in range(36):
+            bearing = radians(10*i)
+            cam.location = (sin(bearing)*cos(el)*80, -cos(bearing)*cos(el)*80, sin(el)*80+1.85)
+            cam.rotation_euler.z = bearing
+            light.rotation_euler = (Matrix.Rotation(bearing-az, 3, 'Z') @ key).to_euler()
+            scene.render.filepath = str(frames / f'heading-{i:02d}.png')
+            bpy.ops.render.render(write_still=True)
+        import subprocess
+        subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-i', str(frames / 'heading-%02d.png'),
+                        '-vf', 'tile=6x6:color=black@0', '-frames:v', '1', '-quality', '92',
+                        str(out / 'hanbada.webp')], check=True)
+        return
     bpy.ops.render.render(write_still=True)
 
 if __name__=='__main__':

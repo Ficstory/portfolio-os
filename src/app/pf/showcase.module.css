@@ -10,10 +10,10 @@
 }
 .controls, .foot { min-height: 50px; gap: 20px; }
 .controls button, .foot :is(button, a) { min-height: 44px; font-weight: 600; }
-.controls button:is([aria-pressed=true], :hover) { color: var(--blue); }
-.controls button[aria-pressed=true] { box-shadow: inset 0 -2px; }
+.controls > span { font-weight: 600; }
 .playback { margin-left: auto; color: var(--blue); font: 600 13px var(--mono); }
 .playback button { width: 42px; justify-content: center; }
+.playback button:focus-visible { outline-offset: -4px; }
 .playback button:hover { background: #0a46e90c; }
 .playback svg { width: 19px; height: 19px; }
 .playback button:last-child svg { fill: currentColor; height: 16px; width: 16px; }
@@ -21,13 +21,14 @@
 .foot { justify-content: space-between; }
 .foot :is(button, a) { gap: 8px; white-space: nowrap; color: var(--blue); }
 .foot svg { width: 20px; height: 20px; }
-.foot a { position: relative; z-index: 1; white-space: normal; }
+.foot a { position: relative; z-index: 1; white-space: normal; flex-shrink: 0; }
 .foot a svg { flex-shrink: 0; }
 .launch::after { content: ""; position: absolute; inset: 0; }
 .launch:hover { text-decoration: underline; text-underline-offset: 4px; }
-.content img, .device video { display: block; height: auto; width: 100%; }
-.slide, .report, .media > img { aspect-ratio: 16/9; overflow: hidden; }
-.slide, .report, .phones, .media > img {
+.content img, .content video, .slide img { display: block; height: auto; width: 100%; }
+.slide, .media > video, .media > img { aspect-ratio: 16/9; overflow: hidden; }
+.media[data-id=cart] > video { aspect-ratio: 536/284; }
+.slide, .phones, .media > video, .media > img {
   border-radius: 4px;
   outline: 1px solid #151c2c14;
   outline-offset: -1px;
@@ -52,15 +53,6 @@
 }
 .phones[data-id=busan] video { aspect-ratio: 720 / 1560; }
 .device span { display: block; margin-top: 8%; color: var(--ink); font-size: 14px; font-weight: 550; }
-.report img {
-  transform-origin: 34% 76%;
-  animation: cite 11s ease-in-out infinite paused;
-}
-.report[data-playing=true] img { animation-play-state: running; }
-@keyframes cite {
-  0%, 15%, 96%, 100% { transform: scale(1); }
-  36%, 74% { transform: scale(1.85); }
-}
 @media (max-width: 660px) {
   .showcase { font-size: 14px; margin-top: 16px; }
   .controls, .foot { gap: 12px; }

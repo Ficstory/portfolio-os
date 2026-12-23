@@ -89,7 +89,7 @@ export function ProjectWindow({ name, projectId, chapters, children }: WindowPro
             <button type="button" key={label} aria-current={chapter === i ? "location" : undefined} onClick={() => goTo(i)}>{label}</button>
           )}
         </nav>
-        <div ref={reader} className={styles.reader} onScroll={trackChapter}>{children}</div>
+        <div ref={reader} className={styles.reader} onScroll={trackChapter}>{isOpen && children}</div>
       </div>
     </dialog>
   </>;

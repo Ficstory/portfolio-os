@@ -11,9 +11,22 @@ Blender 4.5의 Python 모듈과 한글 글꼴이 있는 환경에서 저장소 �
 ```sh
 python scripts/harbor/models.py --proof campus
 python scripts/harbor/models.py campus civic ssafy fnda ship pizza exam survey
+python scripts/harbor/models.py ship --headings
+python scripts/harbor/shore.py
+node --experimental-strip-types --test scripts/harbor/navigation.test.mjs
 ```
 
 첫 명령은 미리보기를 `tmp/harbor`에 기록하고 두 번째는 `public/harbor` 아래 모형 8개를 다시 렌더링한다. `--cpu`로 GPU 사용을 끌 수 있다. 정사영 이미지의 위치와 클릭 영역은 `src/components/harbor/Harbor.tsx`에서 설정한다. 프로젝트 설명과 시연 자료는 기존 `src/app/pf`, `public/pf`, `public/pm*`을 참조한다.
+
+## 첫 화면과 한바다호
+
+[Daniel In](https://www.danielyesung.com/?ref=onepagelove)의 첫 화면에서 네 장소가 순서대로 색을 얻고, 첫 장소로 확대된 뒤 클릭한 지점으로 인물과 시점이 따라가는 방식을 참고했다. 항구에서는 한국해양대 조도부터 신세계 FNDA까지 네 섬을 보여 준다. 첫 화면을 누르거나 Esc 키를 누르면 바로 지도를 볼 수 있다. 상세 링크로 들어오거나 동작 줄이기를 설정한 경우도 바로 지도가 열린다.
+
+한바다호는 바다를 누르면 해당 수역으로, 장소를 선택하면 근처 접안지로 이동한다. 항해 중에 새 지점을 누르면 현재 위치에서 다시 출발한다. 재생을 끄면 도착지로 즉시 이동한다.
+
+- 선박 모형을 바꾼 뒤에는 `--headings`로 10도씩 돌아가며 36장을 렌더링한다. FFmpeg가 각 480×384 화면을 가로세로 6칸의 `public/harbor/hanbada.webp`로 묶는다.
+- 섬을 옮길 때는 `Harbor.tsx`와 `shore.py`의 좌표를 함께 맞춘다. Pillow와 NumPy로 7개 모형의 불투명 영역을 읽고 선체가 지날 여유를 더해 `shore.json`에 저장한다. 배의 너비를 바꾸면 여유 폭도 조정한다.
+- Node.js 22.18 이상으로 마지막 명령을 실행해 11개 접안지 사이의 경로, 항해 중 목적지 변경, 육지와 지도 경계 밖을 클릭하는 경우를 검사한다.
 
 ## 방송 자료
 

@@ -435,22 +435,9 @@
   font-size: 19px;
 }
 
+.activity p + p,
 .activity .meta + p {
   margin-top: 6px;
-}
-
-.automationProof {
-  margin: 12px 0;
-}
-
-.automationProof .proofImage {
-  aspect-ratio: 16 / 9;
-}
-
-.automationProof figcaption {
-  margin-top: 4px;
-  color: var(--muted);
-  font-size: 13px;
 }
 
 .checks {
@@ -513,6 +500,19 @@
 
   .phoneControls :is(button, a):hover {
     background: #43504d;
+  }
+}
+
+@media (max-width: 799px) and (min-height: 501px) {
+  .panel[data-compact="true"][data-expanded="false"] { max-height: 65dvh; }
+}
+
+@media (max-width: 799px) and (max-height: 500px) and (orientation: landscape) {
+  .panel[data-expanded="false"] {
+    inset: 63px 8px 8px auto;
+    width: 55vw;
+    max-height: none;
+    animation-name: panel-in;
   }
 }
 

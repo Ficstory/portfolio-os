@@ -1,5 +1,6 @@
 import Image from "next/image";
 import type { Exhibit } from "./content";
+import { josRecording } from "./josMedia";
 import styles from "./exhibit.module.css";
 
 const evidence = "/pm-improved/evidence/";
@@ -34,8 +35,8 @@ export const plates: Record<Exhibit, Plate> = {
     images: [{ src: "/pf/cart-proposal.png", alt: "기존 카트에 거는 노란 시트와 매장에서 위생 커버를 제공하는 방법을 설명한 제안서" }],
   },
   jos: {
-    caption: "J-OS 실제 서비스 화면 · 시연용 원문과 응답",
-    images: [{ src: evidence + "jos-report-fixture.png", alt: "원문 근거를 붙인 J-OS 보고서 응답 화면" }],
+    caption: josRecording.caption,
+    images: [{ src: josRecording.poster, alt: "J-OS 비서실이 이보쇼의 설문과 프로젝트 성과를 정리한 답변" }],
   },
   restart: {
     caption: "J-OS 실행 기록 · 직접 재현한 세 가지 상황 요약",
