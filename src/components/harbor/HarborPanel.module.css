@@ -45,10 +45,6 @@
   outline-offset: 3px;
 }
 
-.panel [tabindex="-1"]:focus-visible {
-  outline-offset: -2px;
-}
-
 .panel button:not(:disabled) {
   cursor: pointer;
 }
@@ -221,6 +217,7 @@
 }
 
 .case {
+  container-type: inline-size;
   padding-block: 19px 21px;
   border-top: 1px solid var(--edge);
 }
@@ -370,7 +367,8 @@
   position: relative;
   display: block;
   overflow: hidden;
-  min-height: 126px;
+  width: 100%;
+  min-width: 0;
   aspect-ratio: 4 / 3;
   border: 1px solid var(--edge);
   border-radius: 11px;
@@ -551,7 +549,19 @@
   }
 }
 
-@media (max-width: 420px) {
+/* The detail panel can be narrower than the viewport, especially in landscape. */
+@container (max-width: 480px) {
+  .proofRow {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .proofImage {
+    aspect-ratio: 16 / 9;
+  }
+}
+
+@container (max-width: 380px) {
   .feature {
     grid-template-columns: minmax(105px, .55fr) minmax(0, 1fr);
     gap: 11px;
