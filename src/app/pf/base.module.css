@@ -1,0 +1,26 @@
+@font-face {
+  font-family: "PfSans";
+  src: url("/pm/fonts/PretendardVariable.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+.portfolio {
+  --paper: #fafaf6;
+  --blue: #0a46e9;
+  --ink: #1e2230;
+  --muted: #565c69;
+  --rule: #d9dcd8;
+  --mono: "Consolas", "Courier New", "PfSans", monospace;
+  min-height: 100dvh;
+  font: 400 17px/1.65 "PfSans", sans-serif;
+  letter-spacing: -.022em;
+  color: var(--ink);
+  background: var(--paper);
+  word-break: keep-all;
+  overflow-wrap: anywhere;
+}
+.portfolio ::selection { background: var(--blue); color: white; }
+.portfolio :focus-visible { outline: 3px solid var(--blue); outline-offset: 4px; }
+.portfolio button { cursor: pointer; }
+.portfolio a { text-underline-offset: .22em; }
+.portfolio a:hover { text-decoration: underline; }

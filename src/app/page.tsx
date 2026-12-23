@@ -1,29 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-
-import styles from "./maintenance.module.css";
+import Harbor from "@/components/harbor/Harbor";
 
 export const metadata: Metadata = {
-  title: "포트폴리오 수정 중",
-  description: "현재 포트폴리오 수정 중에 있습니다. 좋은 모습으로 다시 찾아뵙겠습니다.",
+  title: { absolute: "이재호의 항구 · Ficstory" },
+  description: "조도에서 출발해 부산참여연대, SSAFY, 신세계 퓨처앤드림아카데미로 이어지는 이재호의 경험과 프로젝트를 만나보세요.",
 };
 
-export default function MaintenancePage() {
-  return (
-    <main className={styles.page}>
-      <Image
-        alt=""
-        className={styles.photo}
-        src="/maintenance/under-construction.webp"
-        fill
-        sizes="100vw"
-        preload
-      />
-      <div className={styles.message}>
-        <h1>현재 포트폴리오 <span className={styles.highlight}>수정 중</span>에 있습니다.</h1>
-        <p>좋은 모습으로 다시 찾아뵙겠습니다.<br />감사합니다.</p>
-        <p className={styles.signature}>이재호 드림</p>
-      </div>
-    </main>
-  );
+export default function Home() {
+  return <Harbor />;
 }

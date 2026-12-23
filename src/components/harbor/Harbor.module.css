@@ -1,0 +1,169 @@
+@font-face {
+  font-family: Harbor;
+  src: url("/pm/fonts/PretendardVariable.woff2") format("woff2");
+  font-display: swap;
+  font-weight: 100 900;
+}
+
+.home {
+  --paper: #fffcf5;
+  --ink: #212c30;
+  --accent: #045e5d;
+  --rust: #bc4125;
+  --shadow: 0 3px 0 #d7d3c6, 0 8px 18px #153d4440, inset 0 0 0 1px #432e1712;
+  position: fixed;
+  inset: 0;
+  isolation: isolate;
+  overflow: hidden;
+  background: #438e96;
+  color: var(--ink);
+  font: 560 15px/1.35 Harbor, Pretendard, sans-serif;
+  letter-spacing: -.025em;
+  -webkit-tap-highlight-color: transparent;
+}
+.home :is(button,a) {cursor: pointer}
+.home :focus-visible {outline: 3px solid #064f60; outline-offset: 3px}
+.sea, .map, .gulls {position:absolute;inset:0;overflow:hidden}
+.sea {
+  background:
+    radial-gradient(ellipse at 5% 2%, #fff1c06b, transparent 47%),
+    radial-gradient(ellipse at 40% 52%, #83d2ba, transparent 55%),
+    radial-gradient(ellipse at 100% 5%, #99cfb670, transparent 55%),
+    linear-gradient(147deg,#409598 0%,#338598 63%,#286683 100%);
+}
+.sea canvas {position:absolute;width:115%;height:114%;inset:-7%;opacity:.82;animation:tide 21s alternate infinite ease-in-out}
+.map {cursor:grab;user-select:none;touch-action:none;overscroll-behavior:none}
+.map[data-moving=true],.map[data-moving=true] button {cursor:grabbing}
+.world {position:absolute;width:0;height:0;top:50%;left:50%;transition:transform .86s cubic-bezier(.22,.79,.22,1),font-size .86s cubic-bezier(.22,.79,.22,1)}
+.world[data-ready=false] {display:none}
+.world[data-ready=true] {animation:appear .45s ease-out}
+.map[data-moving=true] .world {transition:none}
+.world :is(img,svg) {pointer-events:none;-webkit-user-drag:none}
+.art,.vessel,.place,.boat,.memory,.pin,.buoy,.reef {position:absolute}
+.art,.vessel,.boat,.routes,.reef,.buoy,.gulls {pointer-events:none}
+.art {filter:drop-shadow(.02em .06em .02em #cffff09c) drop-shadow(.07em .17em .09em #1441596b)}
+.art img,.vessel img {width:100%;height:auto;max-width:none}
+.vessel {filter:drop-shadow(.025em .08em .015em #ffffffa1) drop-shadow(.04em .12em .06em #073d55ad);animation:rock 5s ease-in-out infinite alternate;transform-origin:center 60%}
+.boat {animation:rock 3.5s ease-in-out alternate infinite}
+.boat:nth-child(odd) {animation-delay:-2.7s}
+.reef {aspect-ratio:1.71;transform:translate(-50%,-48%) rotate(11deg);background:radial-gradient(closest-side,#ccefafc7 47%,#84f0cc6b 72%,transparent)}
+.routes {position:absolute;left:-9em;top:-10em;width:54em;height:38em;max-width:none;fill:none;stroke:#f9ffe798;stroke-width:.055;stroke-linecap:round;stroke-dasharray:.17 .28}
+.yacht {width:100%;overflow:visible;filter:drop-shadow(0 .04em .025em #1749565c)}
+.buoy {width:.172em;height:.32em;border-radius:60% 60% 45% 45%;background:linear-gradient(#ea4824 48%,#fff7da 48% 68%,#c5331d 68%);box-shadow:0 .04em .035em #07424b99}
+.buoy::after {position:absolute;content:"";width:205%;height:47%;bottom:-11%;left:-50%;border:1px solid #ebfff588;border-radius:100%}
+.gulls {z-index:3}
+.gulls svg {position:absolute;top:23%;left:19%;width:31px;fill:#fffbed;filter:drop-shadow(0 18px 3px #294c5d5c);animation:glide 18s infinite alternate ease-in-out}
+.gulls svg:nth-child(2) {left:16.3%;top:21%;width:23px;animation-delay:-2s}
+.gulls svg:nth-child(3) {left:16%;top:26%;width:27px;animation-delay:-4s}
+.place {width:0;height:0}
+.area {position:absolute;top:-5.7em;height:7.7em;border:0;background:none;font-size:inherit}
+.area[data-kind=ship] {transform:translate(-.24em,1.39em) rotate(13deg) scaleX(1.36) scaleY(.44)}
+.pin,.memory {z-index:5;transform:translate(-50%,-100%)}
+.pin button,.memory button {
+  display:flex;align-items:center;position:relative;gap:8px;color:var(--ink);font-size:14px;line-height:1.23;font-weight:760;
+  background:var(--paper);white-space:nowrap;padding:8px 13px 8px 8px;border-radius:14px;box-shadow:var(--shadow);
+  transition:transform .21s ease,background .18s;
+}
+.pin button::after,.memory button::after {
+  content:"";position:absolute;bottom:-6px;left:calc(50% - 6px);width:12px;height:12px;border-radius:0 0 3px;
+  background:inherit;transform:rotate(45deg);box-shadow:2px 2px 0 #d7d3c6;
+}
+.pin button small {display:block;font-size:11.5px;font-weight:560;color:#62675f;text-align:left;margin-bottom:2px}
+.number {font-size:12px;color:white;background:var(--accent);border-radius:9px;padding:7px 6px;font-weight:750;letter-spacing:.01em}
+.memory button {background:var(--rust);box-shadow:0 2px 0 #90391f,0 5px 9px #17353844;border-radius:11px;color:white;padding:8px 9px;gap:5px;font-size:13px}
+.memory button::after {box-shadow:2px 2px 0 #90391f;bottom:-4px;width:9px;height:9px;left:calc(50% - 4.5px)}
+.memory span {display:none}
+.memory button[data-picked=true] span,.memory button:hover span,.area:hover ~ .memory span {display:block}
+.area:hover ~ :is(.pin,.memory) button,.place button:hover {transform:translateY(-4px)}
+.area:hover ~ .pin button,.pin button:hover,.pin [data-current=true] {background:#fff1c9}
+.world[data-overview=true] .scope {display:none}
+.world[data-overview=true] .pin button {font-size:13px;gap:6px;padding:5px 10px 5px 5px}
+.world[data-overview=true] .pin small {display:none}
+.world[data-overview=true] .number {padding:5px;font-size:11px}
+.brand,.nav,.tools,.journey,.help>button,.help section,.dropdown {
+  position:fixed;background:var(--paper);border-radius:17px;box-shadow:var(--shadow);display:flex;align-items:center;padding:5px;z-index:40;
+}
+.brand,.nav {top:max(16px,env(safe-area-inset-top))}
+.brand {left:17px;height:49px;padding:0 17px 0 10px;gap:8px;font-size:17px;letter-spacing:-.045em;font-weight:820}
+.brand span {height:30px;width:30px;border-radius:10px;background:var(--accent);color:var(--paper);display:grid;place-items:center}
+.brand small {font-weight:620;font-size:13px;letter-spacing:-.015em;color:#777369}
+.nav {right:17px;gap:2px;z-index:45}
+.nav>a,.nav>button,.tools button,.journey button,.help>button,.dropdown>a {
+  display:flex;align-items:center;justify-content:center;gap:5px;height:39px;border-radius:12px;padding:0 13px;font-size:14px;font-weight:680;transition:background .2s ease;
+}
+.nav .motion {width:39px;padding:0}
+.home :is(.nav,.tools,.journey,.dropdown)>:is(a,button):is(:hover,[aria-expanded=true]),.brand:hover,.help>button:hover,.list button:hover {background:#eee9dd}
+.dropdown {position:absolute;inset:calc(100% + 11px) 0 auto auto;display:block;width:min(335px,calc(100vw - 24px));max-height:calc(100dvh - 96px);overflow:auto;padding:8px}
+.dropdown>button {display:flex;align-items:baseline;justify-content:space-between;width:100%;border-radius:12px;text-align:left;padding:12px 10px;gap:6px;flex-wrap:wrap}
+.dropdown b {font-weight:730;font-size:14px}
+.dropdown span {color:#646353;font-weight:500;font-size:12px}
+.dropdown>a {background:#efebe1;justify-content:flex-start;margin-top:5px}
+.list {display:grid;grid-template-columns:1fr 1fr;border-top:1px solid #ded9cd;padding-top:7px;margin-top:5px}
+.list button {display:flex;align-items:center;gap:8px;padding:12px;font-size:14px;border-radius:10px}
+.list svg {color:var(--rust)}
+.tools,.help>button,.journey {bottom:max(20px,env(safe-area-inset-bottom));z-index:10}
+.tools {right:18px;flex-direction:column}
+.tools button,.help>button {width:39px;padding:0}
+.tools button:nth-child(3) {margin-top:6px}
+.tools button:nth-child(3)::before {content:"";width:26px;height:1px;position:absolute;bottom:86px;background:#e0dacb}
+.help>button {left:18px;width:46px;height:46px;border-radius:15px}
+.help section {left:18px;bottom:79px;display:block;max-width:min(318px,calc(100vw - 36px));padding:19px;font-size:14px;line-height:1.63;word-break:keep-all}
+.help section button {float:right;padding:3px}
+.help h2 {font-size:19px;font-weight:740}
+.help p {margin:8px 0 0;color:#515951}
+.journey {left:50%;transform:translateX(-50%);gap:3px;white-space:nowrap}
+.journey button {gap:8px}
+.journey button[aria-current=location],.home .journey button[aria-current=location]:hover {background:var(--accent);color:#fff}
+.journey button span {opacity:.77;font-size:11px;font-weight:600;letter-spacing:.01em}
+.home[data-panel=true] :is(.journey,.tools,.help) {display:none}
+.home[data-paused=true] :is(.vessel,.boat,.gulls svg,.sea canvas) {animation-play-state:paused}
+@keyframes tide {to {transform:translate3d(3%,2%,0) scale(1.04)}}
+@keyframes appear {from {opacity:0} to {opacity:1}}
+@keyframes rock {from {transform:translateY(-.031em) rotate(-.55deg)} to {transform:translateY(.041em) rotate(.45deg)}}
+@keyframes glide {0% {transform:translate(-38px,-12px) rotate(8deg)} 48% {transform:translate(47px,48px) rotate(-12deg)} 100% {transform:translate(113px,-7px) rotate(14deg)}}
+@media (max-width:799px) {
+  .brand,.nav {top:max(10px,env(safe-area-inset-top));height:46px}
+  .brand {left:10px;gap:6px;padding:0 12px 0 7px;font-size:15px}
+  .brand small {display:none}
+  .nav {right:10px;padding:3px;gap:0}
+  .nav>button,.nav>a {padding:0 9px;font-size:13px;gap:2px}
+  .nav .motion {width:34px}
+  .journey {bottom:max(13px,env(safe-area-inset-bottom));max-width:calc(100vw - 16px);gap:0;padding:4px}
+  .journey button {line-height:1.2;font-size:13px;padding:0 10px;height:44px}
+  .journey button span {display:none}
+  .help>button,.tools {bottom:max(77px,calc(env(safe-area-inset-bottom) + 65px))}
+  .tools {right:12px;padding:3px}
+  .tools button {width:36px;height:39px}
+  .help>button {left:12px;width:43px;height:43px}
+  .help section {bottom:136px;left:12px}
+  .pin button {font-size:13px;gap:6px;padding:6px 10px 6px 6px}
+  .pin button small {font-size:10.5px}
+  .memory button {min-height:35px}
+  .world[data-overview=true] .pin button {font-size:12px}
+  .world[data-overview=true] .memory button {min-height:29px;padding:6px}
+  .world[data-overview=true] .memory span {display:none}
+  .home[data-panel=true] .pin button[data-current=true] {visibility:hidden}
+}
+@media (max-width:470px) {
+  .nav>a svg {display:none}
+  .nav>button,.nav>a {padding:0 7px}
+  .brand {padding-right:9px}
+  .journey {width:calc(100% - 22px)}
+  .journey button {flex:auto;padding:0 6px}
+}
+@media (max-width:368px) {
+  .brand span,.nav>button:not(.motion) svg {display:none}
+  .nav>button,.nav>a {padding:0 6px}
+  .journey button {font-size:12px;padding:0 3px}
+}
+@media (max-height:500px) {
+  .brand,.nav {top:6px}
+  .tools,.help>button,.journey {bottom:9px}
+  .journey {max-width:calc(100vw - 125px)}
+  .journey button {padding-inline:5px;font-size:12px}
+  .help section {bottom:70px}
+}
+@media (prefers-reduced-motion:reduce) {
+  .home *, .home *::before,.home *::after {transition:none!important}
+  .home .world[data-ready=true] {animation:none}
+}

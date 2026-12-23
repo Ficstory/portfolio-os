@@ -11,7 +11,7 @@ export function proxy(request: NextRequest) {
     return NextResponse.redirect(destination, 308);
   }
 
-  if (pathname === "/" || pathname === "/archive/" || pathname === "/PM/archive/") {
+  if (pathname === "/archive/" || pathname === "/PM/archive/") {
     const destination = new URL(request.url);
     destination.pathname = pmHomePath;
     return NextResponse.redirect(destination, 308);
@@ -36,5 +36,5 @@ export function proxy(request: NextRequest) {
 }
 
 export const config = {
-  matcher: ["/", "/archive/", "/PM/:path*", "/pm-improved/print-fnda/:path*"],
+  matcher: ["/archive/", "/PM/:path*", "/pm-improved/print-fnda/:path*"],
 };
